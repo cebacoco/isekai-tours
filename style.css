@@ -23,6 +23,7 @@
   img { display: block; }
   [hidden] { display: none !important; }
   button, input, textarea { font: inherit; color: inherit; }
+  ::placeholder { color: #6E6257; opacity: 1; }
   button { cursor: pointer; border: 0; background: none; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 4px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--ink); }
   .out { color: #fff; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }

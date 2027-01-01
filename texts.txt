@@ -242,6 +242,7 @@ empty.en = Please answer at least one question.
 empty.es = Por favor responde al menos una pregunta.
 
 ; questions: type = stars, choice (one answer), pick (several, max = how many), yesno or text. Add [feedback.12] and more if you like.
+; hint = grey words inside an empty text box
 ; pilot_title, pilot_options = used instead in the form for pilot guests, the link with ?feedback=pilot
 ; only = cebaco | coiba : this question is only for these tours
 ; options are in the same order in both languages. "cebaco: Flying dragon" = this option is only for that tour
@@ -299,19 +300,27 @@ type = text
 review = yes
 title.en = What was your best moment?
 title.es = ¿Cuál fue tu mejor momento?
+hint.en = 2-3 words are enough
+hint.es = Con 2 o 3 palabras basta
 [feedback.10]
 type = text
 review = yes
 title.en = Your review, in your own words
 title.es = Tu reseña, con tus propias palabras
+hint.en = One short sentence is enough
+hint.es = Una frase corta basta
 [feedback.11]
 type = text
 title.en = Was anything different from what you expected? (only we read this)
 title.es = ¿Algo fue diferente de lo que esperabas? (solo lo leemos nosotros)
+hint.en = 2-3 words are enough
+hint.es = Con 2 o 3 palabras basta
 [feedback.12]
 type = text
 title.en = What is the one thing we should change? (only we read this)
 title.es = ¿Qué es lo único que deberíamos cambiar? (solo lo leemos nosotros)
+hint.en = 2-3 words are enough
+hint.es = Con 2 o 3 palabras basta
 pilot_title.en = What is the one thing we should change, except the sleeping conditions? 😄 (only we read this)
 pilot_title.es = ¿Qué es lo único que deberíamos cambiar, aparte de cómo se duerme? 😄 (solo lo leemos nosotros)
 [feedback.13]

@@ -556,7 +556,7 @@ function openFeedback(id, tour = "", day = "") {
     if (type === "yesno") return ask(q, [["yes", F("yes")], ["no", F("no")]], "yn");
     if (type === "choice") return ask(q, options(q), "yn");
     if (type === "pick") { const f = ask(q, options(q), "yn pick3", true), max = +tx(q, "max") || 3; f.addEventListener("change", () => { const on = f.querySelectorAll(":checked").length; f.querySelectorAll("input").forEach(i => { i.disabled = !i.checked && on >= max; }); }); return f; }
-    return el("div", {}, el("label", { for: q }, px(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }),
+    return el("div", {}, el("label", { for: q }, px(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000, placeholder: px(q, "hint") })); }),
     err, el("button", { class: "btn", type: "submit" }, F("send")));
   form.addEventListener("submit", async e => {
     e.preventDefault(); const end = () => F("google") ? toGoogle(qs.filter(q => tx(q, "review") === "yes").map(all).filter(Boolean).join("\n\n"), +all("feedback.1")) : done(tx("booking", "thanks_title"), F("thanks"), "", F("title")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
