@@ -155,21 +155,27 @@ function slides(box, block) {
   let at = -1, timer = 0, on = false, busy = false;
   const dots = el("span", { class: "dots" }, urls.length > 1 ? urls.map(() => el("i")) : "");
   const view = el("div", { class: "photos", hidden: true }, dots);
-  const wait = () => { clearTimeout(timer); if (on && urls.length > 1 && !calm.matches) timer = setTimeout(next, 3800); };
-  function next() {
-    if (busy) return; busy = true;
-    const i = (at + 1) % urls.length, im = el("img", { src: urls[i], alt: tx(block, "title"), decoding: "async" });
+  const wait = () => { clearTimeout(timer); if (on && urls.length > 1 && !calm.matches) timer = setTimeout(() => next(), 3800); };
+  function next(by = 1) {
+    if (busy) return; busy = true; clearTimeout(timer);
+    const i = at < 0 ? 0 : (at + by + urls.length) % urls.length, im = el("img", { src: urls[i], alt: tx(block, "title"), decoding: "async" });
     const end = () => { busy = false; wait(); };
-    im.addEventListener("error", () => { urls.splice(i, 1); dots.children[i] && dots.children[i].remove(); at = i - 1; busy = false; if (on && urls.length) next(); });
+    im.addEventListener("error", () => { urls.splice(i, 1); dots.children[i] && dots.children[i].remove(); at = i - 1; busy = false; if (on && urls.length) next(); else if (play.changed) play.changed(at, urls.length); });
     im.addEventListener("load", () => {
       const last = view.querySelector(".pic.now"), pic = el("div", { class: "pic" }, im.cloneNode(), im); at = i;
       if (im.naturalHeight > im.naturalWidth) pic.classList.add("tall"); view.hidden = false; box.classList.add("real"); dots.before(pic); pic.offsetWidth; pic.classList.add("now"); if (last) { last.classList.remove("now"); setTimeout(() => last.remove(), 700); }
-      [...dots.children].forEach((d, n) => d.classList.toggle("now", n === at)); end();
+      [...dots.children].forEach((d, n) => d.classList.toggle("now", n === at)); if (play.changed) play.changed(at, urls.length); end();
     }, { once: true });
   }
-  view.addEventListener("click", () => { clearTimeout(timer); if (urls.length > 1) next(); });
+  // tap or swipe left = next photo, swipe right = the one before
+  let x0 = null, moved = false;
+  view.addEventListener("pointerdown", e => { x0 = e.clientX; moved = false; });
+  view.addEventListener("pointerup", e => { const dx = x0 === null ? 0 : e.clientX - x0; x0 = null; if (Math.abs(dx) > 35 && urls.length > 1) { moved = true; next(dx < 0 ? 1 : -1); } });
+  view.addEventListener("click", () => { if (moved) { moved = false; return; } if (urls.length > 1) next(); });
   box.append(view);
-  return show => { if (show === on) return; on = show; if (!on) clearTimeout(timer); else if (at < 0) next(); else wait(); };
+  const play = show => { if (show === on) return; on = show; if (!on) clearTimeout(timer); else if (at < 0) next(); else wait(); };
+  play.step = by => { if (urls.length > 1) next(by); }; play.many = () => urls.length;
+  return play;
 }
 
 /* ---------- the photo raft behind the boat ---------- */
@@ -365,32 +371,36 @@ function extras(b) {
   };
   draw(); return box;
 }
-function openGallery(tour, block, only) {   // only = this card alone, without arrows
+// one legend in the window. The arrows go through the photos of this legend
+function openGallery(tour, block) {
   const o = TOURS[tour], list = [];
   o.scenes.forEach(([name]) => SCENES[name].spots.forEach(s => {
-    const b = tour + "." + s[0]; if (!has(b) || (only && b !== block) || list.some(x => x[0] === b)) return;   // two fruit trees, one card
+    const b = tour + "." + s[0]; if (!has(b) || b !== block || list.some(x => x[0] === b)) return;   // two fruit trees, one card
     list.push([b, s[0], () => s[0] === "moon" ? moonPic() : s[0] === "extras" ? el("div", { class: "art" }, el("img", { src: "img/extra-6.webp", alt: "", style: "width:100%" })) : art(name, around(name, s, 4 / 3))]);
   }));
-  const start = Math.max(0, list.findIndex(([b]) => b === block));
-  // only the pictures near you are drawn, so old phones stay fast
   const cards = list.map(([b, key, pic]) => { const slot = el("div", { class: "slot" }), food = el("div", { class: "food" }), f = foodOf(tour, key), more = tx(b, "more"); const c = el("div", { class: "c" }, el("article", { class: "p" }, slot,
     el("div", { class: "t" }, el("h2", {}, tx(b, "title"), tx(b, "time") && el("span", { class: "tag" }, tx(b, "time")), P[b] && el("span", { class: "tag" }, pay(b) ? "+" : "", price(b))), key !== "extras" && lines(tx(b, "text")), more && el("ul", {}, more.split("|").map(x => el("li", {}, x.trim()))), food, key === "extras" && extras(b), tx(b, "moon") && moonDays(tour, tx(b, "moon"), b))));
     c.fill = () => { if (slot.firstChild) return; slot.append(pic()); c.play = slides(slot, b); if (f) food.append(...dishes(tour, ...f), f[1] ? el("button", { type: "button", class: "link", onclick: () => openMenu(tour) }, tx("words", "whole_menu")) : ""); };
     return c; });
-  openRow(cards, start);
+  openRow(cards, 0);
 }
 // cards side by side, one on the screen. Used by the legends and by the photo raft
 function openRow(cards, start) {
   const g = $("gallery"), count = el("span"), row = el("div", { class: "row", tabindex: "0" });
   row.append(...cards);
   let at = start;
-  const back = el("button", { type: "button", "aria-label": tx("words", "back"), onclick: () => to(at - 1) }, icon(I.back));
-  const next = el("button", { type: "button", "aria-label": tx("words", "next"), onclick: () => to(at + 1) }, icon(I.next));
-  const show = () => { count.textContent = `${at + 1} / ${cards.length}`; back.disabled = at === 0; next.disabled = at === cards.length - 1; for (let i = at - 1; i <= at + 1; i++) cards[i] && cards[i].fill(); cards.forEach((c, i) => c.play && c.play(i === at)); };
+  const back = el("button", { type: "button", "aria-label": tx("words", "back"), onclick: () => one ? one.step(-1) : to(at - 1) }, icon(I.back));
+  const next = el("button", { type: "button", "aria-label": tx("words", "next"), onclick: () => one ? one.step(1) : to(at + 1) }, icon(I.next));
+  const show = () => { if (cards.length > 1) { count.textContent = `${at + 1} / ${cards.length}`; back.disabled = at === 0; next.disabled = at === cards.length - 1; } for (let i = at - 1; i <= at + 1; i++) cards[i] && cards[i].fill(); cards.forEach((c, i) => c.play && c.play(i === at)); };
   const to = (i, how = calm.matches ? "instant" : "smooth") => { i = Math.max(0, Math.min(cards.length - 1, i)); cards[i].fill(); row.scrollTo({ left: i * row.clientWidth, behavior: how }); };
   row.addEventListener("scroll", () => { const i = Math.round(row.scrollLeft / row.clientWidth); if (i !== at) { at = i; show(); } }, { passive: true });
-  row.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); to(at + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); to(at - 1); } });
-  back.hidden = next.hidden = cards.length === 1; if (cards.length === 1) count.style.visibility = "hidden";
+  g.onkeydown = (e => { if (e.key === "ArrowRight") { e.preventDefault(); one ? one.step(1) : to(at + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); one ? one.step(-1) : to(at - 1); } });
+  let one = null;   // a single legend: its own photos
+  if (cards.length === 1) {
+    cards[0].fill && cards[0].fill(); one = cards[0].play;
+    const set = (i, n) => { back.hidden = next.hidden = !(n > 1); back.disabled = next.disabled = false; count.textContent = n > 1 && i >= 0 ? `${i + 1} / ${n}` : ""; };
+    set(-1, one && one.many ? one.many() : 0); if (one) one.changed = set;
+  }
   g.replaceChildren(el("div", { class: "hd" }, count, closer(g)), row, el("div", { class: "ft" }, back, next));
   g.onclick = e => { if (e.target.classList.contains("c") || e.target === row) g.close(); };
   g.onclose = () => g.open || cards.forEach(c => c.play && c.play(false));
@@ -447,7 +457,7 @@ function openBooking() {
     sum.hidden = !P[k] && !strange;
     sum.replaceChildren(...[P[k] && el("p", { class: "pr" }, tx("code", "price") + ": ", el("b", {}, price(k)), " " + tx("code", "per")),
       off > 0 && el("p", {}, el("span", { class: "tag free" }, tx("code", "off").replace("{off}", usd(off)).replace("{code}", code.toUpperCase()))),
-      t === "day" && code && freeExtras().length > 0 && el("button", { type: "button", class: "fun", onclick: () => { openGallery("day", "day.extras", true); $("gallery").addEventListener("close", () => { typed.value = keep.code || ""; total(true); }, { once: true }); } },
+      t === "day" && code && freeExtras().length > 0 && el("button", { type: "button", class: "fun", onclick: () => { openGallery("day", "day.extras"); $("gallery").addEventListener("close", () => { typed.value = keep.code || ""; total(true); }, { once: true }); } },
         el("span", {}, el("b", {}, tx("code", "fun")), el("small", {}, tx("code", "fun_text")), el("u", {}, tx("code", "which")))),
       strange && el("p", { class: "cerr" }, tx("code", "unknown"))].filter(Boolean));
   };

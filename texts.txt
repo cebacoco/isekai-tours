@@ -743,10 +743,10 @@ more.en = The second snorkel spot of the day|Sandy bottom, starfish and small fi
 more.es = El segundo lugar de snorkel del día|Fondo de arena, estrellas de mar y peces pequeños|El agua está más clara cerca de la media luna
 [cebaco.shark]
 photo = shark
-title.en = Blacktip sharks
-title.es = Tiburones punta negra
-text.en = They are not at our beach. Blacktip sharks and turtles live about 300 m away.|The sharks here are generally calm and do not interact with people, but they are wild animals.|This is not part of our tour, and we do not recommend swimming or kayaking there. It is relatively far, there can be currents and boats, and there is no lifeguard.|Children must stay at the beach.|If you still decide to go, it is at your own risk, and you must:
-text.es = No están en nuestra playa. Los tiburones punta negra y las tortugas viven a unos 300 m.|Los tiburones aquí suelen ser tranquilos y no interactúan con la gente, pero son animales salvajes.|Esto no es parte de nuestro tour, y no recomendamos nadar ni ir en kayak hasta allá. Es relativamente lejos, puede haber corrientes y botes, y no hay salvavidas.|Los niños deben quedarse en la playa.|Si aun así decides ir, es bajo tu propio riesgo, y debes:
+title.en = Blacktip
+title.es = Punta negra
+text.en = They are not at our beach, but about 300 m away.|Blacktips, cat sharks and turtles live there naturally, but only sometimes and in low numbers. Usually you see one or two at most, and in a short time the chance is low.|The sharks here are generally calm and do not interact with people, but they are wild animals.|This is not part of our tour, and we do not recommend swimming or kayaking there. It is relatively far, there can be currents and boats, and there is no lifeguard.|Children must stay at the beach.|If you still decide to go, it is at your own risk, and you must:
+text.es = No están en nuestra playa, sino a unos 300 m.|Los punta negra, los tiburones gato y las tortugas viven allí de forma natural, pero solo a veces y en poca cantidad. Normalmente se ven uno o dos como máximo, y en poco tiempo la probabilidad es baja.|Los tiburones aquí suelen ser tranquilos y no interactúan con la gente, pero son animales salvajes.|Esto no es parte de nuestro tour, y no recomendamos nadar ni ir en kayak hasta allá. Es relativamente lejos, puede haber corrientes y botes, y no hay salvavidas.|Los niños deben quedarse en la playa.|Si aun así decides ir, es bajo tu propio riesgo, y debes:
 more.en = Tell us before you go, so we can have the boat ready to help|Use a visible float
 more.es = Avisarnos antes de ir, para tener el bote listo para ayudar|Usar una boya visible
 [cebaco.caleta]
