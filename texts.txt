@@ -35,8 +35,10 @@ email = cebacoco@isekaisland.com
 copy_to =
 ; optional: number with country code, like 50761234567. Shows a WhatsApp button.
 whatsapp =
-; link of your Google script (see README). With it, the follow-up email works by itself.
-; empty = bookings go out with FormSubmit, without follow-up email
+; your free access key from web3forms.com: bookings arrive in your email. The key may be public.
+web3forms =
+; link of your Google script (see README). With it, the guest gets an email and the follow-up works by itself.
+; both empty = the guest's own email app opens with the request, ready to send
 script =
 ; how many days before must people book
 notice_days = 2
@@ -71,12 +73,25 @@ too_many.en = We take up to {max} people. For a bigger group, please write to us
 too_many.es = Llevamos hasta {max} personas. Para un grupo más grande, escríbenos.
 thanks_title.en = Thank you!
 thanks_title.es = ¡Gracias!
-thanks.en = We got your request. Look in your email, we will write to you soon.
-thanks.es = Recibimos tu solicitud. Mira tu correo, te escribimos pronto.
+thanks.en = We got your request. We will write to you soon by email or WhatsApp.
+thanks.es = Recibimos tu solicitud. Te escribimos pronto por correo o WhatsApp.
 sending.en = Sending...
 sending.es = Enviando...
-error.en = That did not work. Please try again, or write to us by email.
-error.es = No funcionó. Inténtalo otra vez, o escríbenos por correo.
+error.en = That did not work. Please try again, or send it with your email app.
+error.es = No funcionó. Inténtalo otra vez, o envíalo con tu app de correo.
+; when the guest's email app opens
+app_title.en = One last step
+app_title.es = Un último paso
+app_text.en = Your email app opens with your request. Press Send there, and we have it.
+app_text.es = Se abre tu app de correo con la solicitud. Toca Enviar allí, y la tenemos.
+app_button.en = Open my email app
+app_button.es = Abrir mi app de correo
+copy_text.en = No email app? Copy your request and send it to {email}
+copy_text.es = ¿Sin app de correo? Copia tu solicitud y envíala a {email}
+copy_button.en = Copy my request
+copy_button.es = Copiar mi solicitud
+copied.en = Copied!
+copied.es = ¡Copiado!
 preview.en = This is only a preview, nothing was sent. On your own website this request goes out by email.
 preview.es = Esto es solo una vista previa, no se envió nada. En tu propia página esta solicitud sale por correo.
 ; the email that the guest gets
@@ -338,8 +353,13 @@ most.en = Most extras are free
 most.es = Casi todos los extras gratis
 some.en = Some extras are free
 some.es = Algunos extras gratis
-which.en = See which
-which.es = Ver cuáles
+; the extras that guests can tap in the booking form of the one day tour
+fun.en = More fun for less :)
+fun.es = Más diversión por menos :)
+fun_text.en = Tap what you like (optional)
+fun_text.es = Toca lo que te guste (opcional)
+extras = Extras
+total = Total
 [code.hakuna]
 title.en = Special deals for Hakuna guests
 title.es = Ofertas especiales para huéspedes de Hakuna
@@ -674,7 +694,7 @@ text.es = Atrapa las olas en Playa Grande.
 more.en = In the morning of day two
 more.es = En la mañana del día dos
 [cebaco.dragon]
-photo = dragon
+photo = dragon | tow
 title.en = Riding a dragon
 title.es = Montar un dragón
 time.en = highlight
@@ -774,7 +794,7 @@ title.es = Almuerzo
 text.en = At Caña Brava.
 text.es = En Caña Brava.
 [coiba.fun]
-photo = waterfun
+photo = waterfun | tow
 title.en = Water fun
 title.es = Diversión en el agua
 text.en = Towed water toy, subwing and maybe wakeboard. Trampoline, or just chill.

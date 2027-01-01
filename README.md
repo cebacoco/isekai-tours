@@ -13,8 +13,11 @@ To keep the texts in another repository, paste its raw link in `config.js`.
 GitHub can need about 5 minutes to show a changed raw file.
 
 ## Booking emails
-Without any setup, FormSubmit (formsubmit.co) sends the bookings to the `email` in `texts.txt` and the guest gets an automatic answer.
-The first booking from the live website only brings you an email to confirm your address. Click it once.
+Three ways, the website takes the first one that is filled in `texts.txt`:
+1. `script`: your Google script, see below. Saves bookings in a sheet and sends the follow-up email.
+2. `web3forms`: a free access key from web3forms.com. Write your email there, get the key by email, paste it. Bookings arrive in that email.
+3. Nothing: the guest's own email app opens with the request, and the guest presses Send.
+If 1 or 2 is down, the guest gets a button for way 3, so no request is lost.
 
 ## Booking emails + automatic follow-up email (free, about 10 minutes, one time)
 This uses a small script in your own Google account. Bookings are saved in a Google Sheet, both sides get an email,

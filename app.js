@@ -48,6 +48,7 @@ const cost = k => pay(k) === 0 ? tx("code", "free") : usd(pay(k));
 const price = k => pay(k) < P[k].full && pay(k) ? [el("s", {}, usd(P[k].full)), " ", cost(k)] : [cost(k)];
 const extraKeys = () => Object.keys(T).filter(k => /^extra\.\d+$/.test(k)).sort((x, y) => x.slice(6) - y.slice(6));
 const freeExtras = () => extraKeys().filter(k => P[k] && P[k].full && pay(k) === 0);
+const word = (k, f) => (code && pay(k) === 0 && tx(`code.${code}.${k.slice(6)}`, f)) || tx(k, f);   // words of an extra, with the code
 const freeText = () => tx("code", freeExtras().length * 2 > extraKeys().length ? "most" : "some");
 const tourTags = t => { const k = "tour." + t; return !P[k] ? [] : [el("span", { class: "tag" }, price(k), " ", el("small", {}, tx("code", "per"))), code && t === "day" && freeExtras().length > 0 && el("span", { class: "tag free" }, freeText())]; };
 const tourPrice = t => el("span", { class: "prices", "data-tour": t }, tourTags(t));
@@ -350,7 +351,7 @@ let code = "";   // discount code that the guest typed, empty = normal prices
 function extras(b) {
   const keys = extraKeys(), box = el("div", { class: "extras" });
   const draw = wrong => {
-    const c = code && (T["code." + code] ? "code." + code : "code"), get = (k, f) => (c && pay(k) === 0 && tx(`${c}.${k.slice(6)}`, f)) || tx(k, f);
+    const c = code && (T["code." + code] ? "code." + code : "code");
     const input = el("input", { id: "code", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: 30, onkeydown: e => e.stopPropagation(), oninput: () => { err.textContent = ""; } });
     const err = el("p", { class: "cerr", role: "alert" }, wrong ? tx(b, "code_wrong") : "");
     const apply = e => { e.preventDefault(); const v = input.value.trim().toLowerCase(); if (!v) return input.focus(); if (knows(v)) { setCode(v); draw(); } else { draw(true); const n = box.querySelector("input"); n.value = input.value; n.focus(); } };
@@ -358,7 +359,7 @@ function extras(b) {
       code ? el("div", { class: "deal", role: "status" }, el("h3", {}, tx(c, "title")), el("p", {}, tx(c, "text")), el("button", { type: "button", onclick: () => { setCode(""); draw(); } }, `${tx(b, "code_remove")} ${code.toUpperCase()}`))
         : el("form", { class: "code", novalidate: true, onsubmit: apply }, el("label", { for: "code" }, tx(b, "code_label")), el("div", {}, input, el("button", { type: "submit" }, tx(b, "code_button"))), err),
       ...(code ? [] : lines(tx(b, "text"))),
-      ...keys.map(k => { return el("div", { class: "ex" }, el("img", { src: photosOf(k)[0] || `img/extra-${k.slice(6)}.webp`, alt: "", loading: "lazy" }), el("div", {}, el("h3", {}, get(k, "title")), el("p", {}, get(k, "text"))), P[k] && el("span", { class: pay(k) ? "tag" : "tag free" }, price(k))); }),
+      ...keys.map(k => { return el("div", { class: "ex" }, el("img", { src: photosOf(k)[0] || `img/extra-${k.slice(6)}.webp`, alt: "", loading: "lazy" }), el("div", {}, el("h3", {}, word(k, "title")), el("p", {}, word(k, "text"))), P[k] && el("span", { class: pay(k) ? "tag" : "tag free" }, price(k))); }),
       ...lines((c && tx(c, "after")) || tx(b, "after")));
   };
   draw(); return box;
@@ -406,6 +407,7 @@ function openMenu(tour = current) {
 
 /* ---------- booking ---------- */
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const wants = new Set();   // extras that the guest picked
 const keep = { adults: "2", kids: "0" };   // what the guest typed, if the form is closed and opened again
 function openBooking() {
   const d = $("booking"), B = k => tx("booking", k), max = +B("max_people") || 10;
@@ -414,8 +416,8 @@ function openBooking() {
   const step = (k, min) => { const i = el("input", { id: "f-" + k, type: "number", inputmode: "numeric", min, max, required: true });
     const b = (s, n) => el("button", { type: "button", "aria-label": B(k) + " " + s, onclick: () => { i.value = Math.max(min, Math.min(max, (+i.value || 0) + n)); i.dispatchEvent(new Event("input", { bubbles: true })); } }, s);
     return el("div", {}, el("label", { for: "f-" + k }, B(k)), el("div", { class: "step" }, b("−", -1), i, b("+", 1))); };
-  const err = el("p", { class: "err", role: "alert" }), out = el("div", { hidden: true }), sum = el("div", { class: "sum", role: "status" });
-  const form = el("form", { method: "post", action: "https://formsubmit.co/" + B("email") },
+  const err = el("p", { class: "err", role: "alert" }), out = el("div", { hidden: true }), sum = el("div", { class: "sum", role: "status" }), fun = el("fieldset", { class: "fun" });
+  const form = el("form", {},
     el("fieldset", {}, el("legend", {}, B("tour")), el("div", { class: "pick" }, Object.keys(TOURS).map(t => el("label", {}, el("input", { type: "radio", name: "pick", form: "not-sent", value: t, checked: t === current }), el("img", { src: `img/food-${TOURS[t].icon}.webp`, alt: "" }), shortName(t), el("small", {}, tx("tour." + t, "length")))))),
     field("date", "date", { min: iso(first), required: true }),
     el("div", { class: "two" }, step("adults", 1), step("kids", 0)),
@@ -424,51 +426,58 @@ function openBooking() {
     field("phone", "tel", { autocomplete: "tel", required: true, maxlength: 30 }),
     field("notes", "area", { maxlength: 600 }),
     el("div", {}, el("label", { for: "f-code" }, tx("code", "label")), el("input", { id: "f-code", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: 30 })),
-    sum,
+    fun, sum,
     el("input", { class: "hp", name: "_honey", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" }),
     out, err, el("button", { class: "btn", type: "submit", value: "mail" }, B("send")),
     B("whatsapp") && el("button", { class: "btn wa", type: "submit", value: "wa" }, B("whatsapp_button")),
     el("p", { class: "sm" }, B("note")));
   form.querySelectorAll("[id^=f-]").forEach(i => { const k = i.id.slice(2); if (keep[k]) i.value = keep[k]; i.addEventListener("input", () => { keep[k] = i.value; err.textContent = ""; }); });
   const picked = () => form.querySelector("[name=pick]:checked").value, typed = form.querySelector("#f-code");
+  // what the guest pays: the tour and, on the one day tour, the picked extras
+  const bill = () => { const t = picked(), k = "tour." + t, list = t === "day" ? extraKeys().filter(x => P[x] && wants.has(x)) : [], more = list.reduce((a, x) => a + pay(x), 0); return { t, k, list, more, all: (pay(k) || 0) + more }; };
   const total = late => {
-    const t = picked(), k = "tour." + t, off = P[k] ? P[k].full - pay(k) : 0, free = t === "day" && code ? freeExtras() : [], strange = typed.value.trim() && !code && late;
+    const { t, k, list, more, all } = bill(), off = P[k] ? P[k].full - pay(k) : 0, strange = typed.value.trim() && !code && late;
     sum.hidden = !P[k] && !strange;
     sum.replaceChildren(...[P[k] && el("p", { class: "pr" }, tx("code", "price") + ": ", el("b", {}, price(k)), " " + tx("code", "per")),
+      P[k] && list.length > 0 && el("p", {}, `${tx("code", "extras")}: ${more ? usd(more) : tx("code", "free")}`),
+      P[k] && more > 0 && el("p", { class: "pr" }, tx("code", "total") + ": ", el("b", {}, usd(all))),
       off > 0 && el("p", {}, el("span", { class: "tag free" }, tx("code", "off").replace("{off}", usd(off)).replace("{code}", code.toUpperCase()))),
-      free.length > 0 && el("details", {}, el("summary", {}, el("span", { class: "tag free" }, freeText()), " ", el("u", {}, tx("code", "which"))), el("p", {}, free.map(x => tx(x, "title")).join(", "))),
+      t === "day" && code && freeExtras().length > 0 && el("p", {}, el("span", { class: "tag free" }, freeText())),
       strange && el("p", { class: "cerr" }, tx("code", "unknown"))].filter(Boolean));
   };
+  const drawFun = () => {
+    const keys = extraKeys().filter(k => P[k]); fun.hidden = picked() !== "day" || !keys.length;
+    fun.replaceChildren(el("legend", {}, tx("code", "fun")), el("p", {}, tx("code", "fun_text")), ...keys.map(k => el("label", {},
+      el("input", { type: "checkbox", value: k, checked: wants.has(k), onchange: e => { wants[e.target.checked ? "add" : "delete"](k); total(true); } }),
+      el("span", {}, el("b", {}, word(k, "title")), el("small", {}, word(k, "text"))), el("span", { class: pay(k) ? "tag" : "tag free" }, pay(k) < P[k].full && !pay(k) ? [el("s", {}, usd(P[k].full)), " "] : "", price(k)))));
+  };
   let wait;   // "we do not know this code" comes after a short pause, so nothing moves while you tap Send
-  typed.addEventListener("input", () => { const raw = typed.value, v = raw.trim().toLowerCase(); setCode(knows(v) ? v : ""); keep.code = raw; total(false); clearTimeout(wait); if (!code) wait = setTimeout(() => total(true), 700); });
-  form.querySelectorAll("[name=pick]").forEach(i => i.addEventListener("change", () => total(true)));
-  total(true);
-  form.addEventListener("submit", e => {
-    const v = k => form.querySelector("#f-" + k).value.trim(), t = form.querySelector("[name=pick]:checked").value;
-    // for our own email, always in English
-    const own = v("code") ? v("code").toUpperCase() + (code ? "" : " (not known)") : "", k = "tour." + t, free = t === "day" && code ? freeExtras().length : 0;
-    const money = P[k] ? usd(pay(k)) + (pay(k) < P[k].full ? ` (normal ${usd(P[k].full)}, ${usd(P[k].full - pay(k))} off)` : "") + (free ? `, ${free} extras free` : "") : "";
-    if (+v("adults") + +v("kids") > max) { e.preventDefault(); err.textContent = B("too_many").replace("{max}", max); return; }
+  typed.addEventListener("input", () => { const raw = typed.value, v = raw.trim().toLowerCase(), was = code; setCode(knows(v) ? v : ""); keep.code = raw; if (was !== code) drawFun(); total(false); clearTimeout(wait); if (!code) wait = setTimeout(() => total(true), 700); });
+  form.querySelectorAll("[name=pick]").forEach(i => i.addEventListener("change", () => { drawFun(); total(true); }));
+  drawFun(); total(true);
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = k => form.querySelector("#f-" + k).value.trim(), { t, k, list, more, all } = bill();
+    if (+v("adults") + +v("kids") > max) { err.textContent = B("too_many").replace("{max}", max); return; }
     const [Y, M, D] = v("date").split("-").map(Number);
-    const info = { tour: tx("tour." + t, "title"), date: new Date(Y, M - 1, D).toLocaleDateString(lang === "es" ? "es-PA" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }), adults: v("adults"), kids: v("kids"), name: v("name") };
-    const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => info[k] ?? m);
-    if (e.submitter && e.submitter.value === "wa") {
-      e.preventDefault();
-      const msg = [B("subject"), info.tour, info.date, `${B("adults")}: ${info.adults}, ${B("kids")}: ${info.kids}`, info.name, v("mail"), own && "Discount code: " + own, money && "Price: " + money, v("notes")].filter(Boolean).join("\n");
-      open(`https://wa.me/${B("whatsapp").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener"); return;
-    }
-    if (window.PREVIEW) { e.preventDefault(); done(B("title"), B("preview"), el("button", { type: "button", class: "btn", onclick: () => openFeedback("preview") }, tx("feedback", "preview_button"))); return; }
-    if (B("script")) {
-      e.preventDefault();
-      const btn = e.submitter || form.querySelector(".btn"); btn.disabled = true; btn.textContent = B("sending"); err.textContent = "";
-      post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, price: money, _honey: form.elements._honey.value })
-        .then(() => done(B("thanks_title"), B("thanks")), () => { err.textContent = B("error"); btn.disabled = false; btn.textContent = B("send"); });
-      return;
-    }
-    const send = { Tour: info.tour, Arrival: `${info.date} (${v("date")})`, Adults: info.adults, Kids: info.kids, Name: info.name, email: v("mail"), WhatsApp: v("phone"), "Discount code": own || "-", Price: money || "-", Notes: v("notes"),
-      _subject: `${B("subject")}: ${info.tour}, ${v("date")}, ${info.name}`, _template: "table", _autoresponse: fill(B("autoreply")), _next: location.origin + location.pathname + "?booked=1&lang=" + lang };
-    if (B("copy_to")) send._cc = B("copy_to");
-    out.replaceChildren(...Object.entries(send).map(([name, value]) => el("input", { type: "hidden", name, value })));
+    const info = { tour: tx("tour." + t, "title"), date: new Date(Y, M - 1, D).toLocaleDateString(lang === "es" ? "es-PA" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }), name: v("name") };
+    // for our own email: the code, the extras and the price that the guest saw
+    const own = v("code") ? v("code").toUpperCase() + (code ? "" : " (not known)") : "";
+    const picks = list.map(x => `${tx(x, "title")} ${pay(x) ? usd(pay(x)) : "FREE"}`).join(", ");
+    const money = P[k] ? usd(pay(k)) + (pay(k) < P[k].full ? ` (normal ${usd(P[k].full)}, ${usd(P[k].full - pay(k))} off)` : "") + (more ? ` + extras ${usd(more)} = ${usd(all)}` : "") : "";
+    const rows = Object.entries({ Tour: info.tour, Arrival: `${info.date} (${v("date")})`, Adults: v("adults"), Kids: v("kids"), Name: info.name, Email: v("mail"), WhatsApp: v("phone"), "Discount code": own, Extras: picks, Price: money, Notes: v("notes") }).filter(x => x[1]);
+    const subject = `${B("subject")}: ${info.tour}, ${v("date")}, ${info.name}`, text = rows.map(x => x.join(": ")).join("\n");
+    if (e.submitter && e.submitter.value === "wa") { open(`https://wa.me/${B("whatsapp").replace(/\D/g, "")}?text=${encodeURIComponent(B("subject") + "\n" + text)}`, "_blank", "noopener"); return; }
+    if (window.PREVIEW) { done(B("title"), B("preview"), el("button", { type: "button", class: "btn", onclick: () => openFeedback("preview") }, tx("feedback", "preview_button"))); return; }
+    if (form.elements._honey.value) { done(B("thanks_title"), B("thanks")); return; }
+    const viaApp = () => mailApp(subject, text);
+    if (!B("script") && !B("web3forms")) return viaApp();
+    const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = B("sending"); err.textContent = "";
+    try {
+      if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, extras: picks, price: money, _honey: "" });
+      else await web3({ subject, from_name: tx("site", "title"), replyto: v("mail"), ...Object.fromEntries(rows) });
+      done(B("thanks_title"), B("thanks"));
+    } catch (x) { err.replaceChildren(B("error"), el("button", { type: "button", class: "btn", onclick: viaApp }, B("app_button"))); btn.disabled = false; btn.textContent = B("send"); }
   });
   d.replaceChildren(el("div", { class: "hd" }, el("h2", {}, B("title")), closer(d)), el("div", { class: "bd" }, form));
   if (!d.open) d.showModal(); d.scrollTop = 0;
@@ -477,6 +486,19 @@ function openBooking() {
 async function post(data) {
   const r = await fetch(tx("booking", "script"), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
   const a = await r.json(); if (!a.ok) throw new Error(a.error || "not sent");
+}
+async function web3(data) {
+  const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: tx("booking", "web3forms"), ...data }) });
+  const a = await r.json(); if (!r.ok || !a.success) throw new Error(a.message || "not sent");
+}
+// no service, or it is down: the guest sends the request with his own email app
+function mailApp(subject, text) {
+  const B = k => tx("booking", k), to = B("email"), cc = B("copy_to");
+  const link = `mailto:${to}?${cc ? "cc=" + encodeURIComponent(cc) + "&" : ""}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
+  const box = el("textarea", { readonly: true, rows: 7, "aria-label": B("copy_button") }); box.value = text;
+  const copy = el("button", { type: "button", class: "btn", onclick: async () => { try { await navigator.clipboard.writeText(text); } catch (e) { box.select(); document.execCommand("copy"); } copy.textContent = B("copied"); } }, B("copy_button"));
+  done(B("app_title"), B("app_text"), el("div", {}, el("a", { class: "btn", href: link }, B("app_button")), el("p", { class: "sm" }, B("copy_text").replace("{email}", to)), box, copy));
+  location.href = link;
 }
 function done(title, text, extra) {
   const d = $("booking");
@@ -518,5 +540,4 @@ function openFeedback(id) {
   const jump = () => TOURS[location.hash.slice(1)] && go(location.hash.slice(1));
   addEventListener("hashchange", jump); jump();
   if (q.get("feedback")) openFeedback(q.get("feedback"));
-  if (q.get("booked")) { done(tx("booking", "thanks_title"), tx("booking", "thanks")); history.replaceState(null, "", location.pathname); }
 })();
