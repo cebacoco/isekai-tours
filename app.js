@@ -525,7 +525,7 @@ function openFeedback(id, tour = "", day = "") {
     return el("div", {}, el("label", { for: q }, tx(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }),
     err, el("button", { class: "btn", type: "submit" }, F("send")));
   form.addEventListener("submit", async e => {
-    e.preventDefault(); const end = () => F("google") ? toGoogle(qs.filter(q => tx(q, "review") === "yes").map(all).filter(Boolean).join("\n\n")) : done(tx("booking", "thanks_title"), F("thanks"), "", F("title")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
+    e.preventDefault(); const end = () => F("google") ? toGoogle(qs.filter(q => tx(q, "review") === "yes").map(all).filter(Boolean).join("\n\n"), +all("feedback.1")) : done(tx("booking", "thanks_title"), F("thanks"), "", F("title")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
     if (!qs.some(all)) { err.textContent = F("empty"); return; }
     if (id === "preview" || window.PREVIEW) return end();
     const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = tx("booking", "sending"); err.textContent = "";
@@ -542,12 +542,22 @@ function openFeedback(id, tour = "", day = "") {
   if (!d.open) d.showModal(); d.scrollTop = 0;
 }
 
-// Google takes reviews only from the guest's own account, so we copy the words and open the right page
-function toGoogle(words) {
-  const F = k => tx("feedback", k), box = el("textarea", { id: "f-words", rows: 4 }); box.value = words;
-  const copy = () => { if (!box.value.trim()) return; if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => { box.select(); document.execCommand("copy"); }); else { box.select(); document.execCommand("copy"); } };
-  done(F("google_title"), F(words ? "google_text" : "google_empty"), el("div", {}, words && el("label", { for: "f-words" }, F("google_words")), words && box,
-    el("a", { class: "btn", href: F("google"), target: "_blank", rel: "noopener", onclick: copy }, F(words ? "google_button" : "google_open"))), F("title"));
+// Google takes reviews only from the guest's own account and lets nobody fill in text or stars.
+// So we copy the words, show the guest his own stars again, and open the right page.
+function toGoogle(words, stars) {
+  const F = k => tx("feedback", k), box = el("textarea", { id: "f-words", rows: 3 }), ok = el("p", { class: "copied", role: "status" }); box.value = words;
+  // the old way first: it copies at once, before the phone jumps to Google (the new way can come too late on an iPhone)
+  const copy = () => {
+    if (!box.value.trim()) return;
+    box.focus(); box.select(); box.setSelectionRange(0, box.value.length);
+    let done = false; try { done = document.execCommand("copy"); } catch (e) { /* the new way below */ }
+    if (!done && navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => {});
+    box.blur(); ok.textContent = F("google_copied");
+  };
+  const steps = F(words ? "google_steps" : "google_steps_empty").split("|").map(x => el("li", {}, x.trim()));
+  done(F("google_title"), F("google_text"), el("div", { class: "goog" }, words && el("label", { for: "f-words" }, F("google_words")), words && box,
+    el("ol", {}, steps), stars && el("p", { class: "mine" }, F("google_stars") + " ", el("b", {}, "★".repeat(stars) + "☆".repeat(5 - stars))),
+    el("a", { class: "btn", href: F("google"), target: "_blank", rel: "noopener", onclick: copy }, F(words ? "google_button" : "google_open")), ok), F("title"));
 }
 
 /* ---------- start ---------- */
