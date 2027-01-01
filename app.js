@@ -503,9 +503,9 @@ function mailApp(subject, text) {
   done(B("app_title"), B("app_text"), el("div", {}, el("a", { class: "btn", href: link }, B("app_button")), el("p", { class: "sm" }, B("copy_text").replace("{email}", to)), box, copy));
   location.href = link;
 }
-function done(title, text, extra) {
+function done(title, text, extra, head) {
   const d = $("booking");
-  d.replaceChildren(el("div", { class: "hd" }, el("h2", {}, tx("booking", "title")), closer(d)), el("div", { class: "bd ok" }, el("img", { src: "img/food-n-coiba.webp", alt: "" }), el("h3", {}, title), el("p", {}, text), extra || ""));
+  d.replaceChildren(el("div", { class: "hd" }, el("h2", {}, head || tx("booking", "title")), closer(d)), el("div", { class: "bd ok" }, el("img", { src: "img/food-n-coiba.webp", alt: "" }), el("h3", {}, title), el("p", {}, text), extra || ""));
   if (!d.open) d.showModal(); d.scrollTop = 0;
 }
 
@@ -523,24 +523,31 @@ function openFeedback(id, tour = "", day = "") {
     if (type === "choice") return ask(q, options(q), "yn");
     if (type === "pick") { const f = ask(q, options(q), "yn pick3", true), max = +tx(q, "max") || 3; f.addEventListener("change", () => { const on = f.querySelectorAll(":checked").length; f.querySelectorAll("input").forEach(i => { i.disabled = !i.checked && on >= max; }); }); return f; }
     return el("div", {}, el("label", { for: q }, tx(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }),
-    el("div", {}, el("label", { for: "f-who" }, F("name")), el("input", { id: "f-who", name: "who", type: "text", autocomplete: "given-name", maxlength: 60 })),
     err, el("button", { class: "btn", type: "submit" }, F("send")));
   form.addEventListener("submit", async e => {
-    e.preventDefault(); const end = () => done(tx("booking", "thanks_title"), F("thanks")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
+    e.preventDefault(); const end = () => F("google") ? toGoogle(qs.filter(q => tx(q, "review") === "yes").map(all).filter(Boolean).join("\n\n")) : done(tx("booking", "thanks_title"), F("thanks"), "", F("title")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
     if (!qs.some(all)) { err.textContent = F("empty"); return; }
     if (id === "preview" || window.PREVIEW) return end();
     const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = tx("booking", "sending"); err.textContent = "";
     try {
       if (tx("booking", "script")) await post({ kind: "feedback", id, answers: Object.fromEntries(qs.map(q => [q, all(q)])) });
       else {
-        const trip = (T["tour." + tour] || {})["title.en"] || "", who = all("who"), rows = [["Tour", trip], ["Arrival", day], ["Name", who], ...qs.map(q => [T[q]["title.en"], tx(q, "type") === "stars" && all(q) ? all(q) + " of 5" : all(q)])].filter(x => x[1]);
-        await sendMail("Feedback: " + [trip, day, who].filter(Boolean).join(", "), rows, tx("booking", "email"));
+        const trip = (T["tour." + tour] || {})["title.en"] || "", rows = [["Tour", trip], ["Arrival", day], ...qs.map(q => [T[q]["title.en"], tx(q, "type") === "stars" && all(q) ? all(q) + " of 5" : all(q)])].filter(x => x[1]);
+        await sendMail("Feedback: " + [trip, day].filter(Boolean).join(", "), rows, tx("booking", "email"));
       }
       end();
     } catch (x) { err.textContent = tx("feedback", "error"); btn.disabled = false; btn.textContent = F("send"); }
   });
   d.replaceChildren(el("div", { class: "hd" }, el("h2", {}, F("title")), closer(d)), el("div", { class: "bd" }, form));
   if (!d.open) d.showModal(); d.scrollTop = 0;
+}
+
+// Google takes reviews only from the guest's own account, so we copy the words and open the right page
+function toGoogle(words) {
+  const F = k => tx("feedback", k), box = el("textarea", { id: "f-words", rows: 4 }); box.value = words;
+  const copy = () => { if (!box.value.trim()) return; if (navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => { box.select(); document.execCommand("copy"); }); else { box.select(); document.execCommand("copy"); } };
+  done(F("google_title"), F(words ? "google_text" : "google_empty"), el("div", {}, words && el("label", { for: "f-words" }, F("google_words")), words && box,
+    el("a", { class: "btn", href: F("google"), target: "_blank", rel: "noopener", onclick: copy }, F(words ? "google_button" : "google_open"))), F("title"));
 }
 
 /* ---------- start ---------- */

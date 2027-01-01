@@ -123,8 +123,20 @@ preview_button.es = Ver las preguntas del correo de seguimiento
 yes.en = Yes
 yes.es = Sí
 no = No
-name.en = Your first name (optional)
-name.es = Tu nombre (opcional)
+; the last step: every guest sees it, happy or not. That is Google's rule
+google = https://search.google.com/local/writereview?placeid=ChIJEZRqeADDsY8RcJE-JeEnmvo
+google_title.en = Thank you! One last tap
+google_title.es = ¡Gracias! Un último toque
+google_text.en = Please share it on Google too. Your words are copied when you tap the button. On Google: tap your stars, paste, Post.
+google_text.es = Compártelo también en Google. Tus palabras se copian al tocar el botón. En Google: toca tus estrellas, pega y publica.
+google_empty.en = Please share it on Google too. Just tap your stars there, words are optional.
+google_empty.es = Compártelo también en Google. Solo toca tus estrellas, las palabras son opcionales.
+google_button.en = Copy and open Google
+google_button.es = Copiar y abrir Google
+google_open.en = Open Google
+google_open.es = Abrir Google
+google_words.en = Your words (you can change them)
+google_words.es = Tus palabras (puedes cambiarlas)
 error.en = That did not work. Please try again.
 error.es = No funcionó. Inténtalo otra vez.
 empty.en = Please answer at least one question.
@@ -169,26 +181,24 @@ title.en = Was the bedding enough?
 title.es = ¿Fue suficiente la ropa de cama?
 options.en = Yes|Almost|No
 options.es = Sí|Casi|No
+; review = yes : these words are copied for the Google review
 [feedback.7]
 type = text
-title.en = What was your best moment?
-title.es = ¿Cuál fue tu mejor momento?
+review = yes
+title.en = Your review, in your own words
+title.es = Tu reseña, con tus propias palabras
 [feedback.8]
 type = text
-title.en = Was anything different from what you expected?
-title.es = ¿Algo fue diferente de lo que esperabas?
+title.en = Was anything different from what you expected? (only we read this)
+title.es = ¿Algo fue diferente de lo que esperabas? (solo lo leemos nosotros)
 [feedback.9]
 type = text
-title.en = What is the one thing we should change?
-title.es = ¿Qué es lo único que deberíamos cambiar?
+title.en = What is the one thing we should change? (only we read this)
+title.es = ¿Qué es lo único que deberíamos cambiar? (solo lo leemos nosotros)
 [feedback.10]
 type = stars
 title.en = Was it worth the price?
 title.es = ¿Valió la pena el precio?
-[feedback.11]
-type = yesno
-title.en = May we show your words on our website, with your first name?
-title.es = ¿Podemos mostrar tus palabras en nuestra página, con tu nombre?
 
 ; the calendar with the best days. The website counts the moon by itself.
 ; A block with "moon = half" (or new, full, new full) shows the calendar at the end of its window.
