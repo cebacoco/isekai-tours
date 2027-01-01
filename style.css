@@ -28,6 +28,7 @@
   .out { color: #fff; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
   .out.y { color: var(--yellow); } .out.o { color: #FF8A4C; }
   .tag { display: inline-block; padding: 1px 10px 2px; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); font: 700 15px/1.4 Rubik, sans-serif; text-transform: none; white-space: nowrap; }
+  .hero .top .try { width: fit-content; max-width: 34ch; margin: 12px auto 0; padding: 7px 14px 8px; background: var(--cream); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 16px 11px 18px 10px; font-size: 15.5px; line-height: 1.3; }
   .tag s { font-weight: 400; opacity: .7; } .tag small { font-size: 12.5px; font-weight: 400; } .tag.free { background: #8ECB45; } .prices { display: inline-flex; flex-wrap: wrap; gap: 5px; vertical-align: top; justify-content: center; }
   .btn { min-height: 50px; padding: 8px 22px; border: 3px solid var(--ink); border-radius: 16px 12px 18px 11px; background: var(--orange); color: #fff; font: 400 22px/1.1 "Luckiest Guy", Impact, sans-serif; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; box-shadow: -4px 4px 0 var(--navy);
     &:active { translate: -2px 2px; box-shadow: -2px 2px 0 var(--navy); } }
@@ -249,7 +250,7 @@
     & .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     & .step { display: flex; align-items: center; gap: 6px; & button { width: 48px; height: 50px; flex: none; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--yellow); font-size: 26px; line-height: 1; font-weight: 700; } & input { text-align: center; font-weight: 700; padding-inline: 4px; } }
     & #f-code { text-transform: uppercase; font-weight: 700; }
-    & .fun { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; padding: 9px 13px; text-align: left; background: #D9F2BF; border: 2.5px solid var(--ink); border-radius: 14px 11px 15px 10px; & b { display: block; font-size: 17px; } & small { font-size: 15px; } & u { font-weight: 700; white-space: nowrap; } }
+    & .fun { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; padding: 9px 13px; text-align: left; background: #D9F2BF; border: 2.5px solid var(--ink); border-radius: 14px 11px 15px 10px; & b { display: block; font-size: 17px; } & small { display: block; font-size: 15px; line-height: 1.35; } & u { display: inline-block; margin-top: 4px; font-weight: 700; white-space: nowrap; } }
     & .err .btn { margin-top: 10px; } & .ok a.btn { display: block; text-decoration: none; margin: 14px 0; } & .ok textarea { width: 100%; font-size: 15px; margin-bottom: 10px; }
     & .sum { padding: 10px 13px 12px; background: #fff; border: 2.5px dashed #C9A877; border-radius: 14px; & p { margin: 0; } & p + p, & details { margin-top: 7px; } & .pr b { font-size: 21px; } & .pr s { font-weight: 400; opacity: .65; } & summary { cursor: pointer; min-height: 30px; } & summary::marker { content: ""; } & details p { margin-top: 5px; font-size: 15.5px; } & .cerr { color: #A32014; font-weight: 700; font-size: 15.5px; } }
     & .hp { position: absolute; left: -9999px; } & .err { color: #A32014; font-weight: 700; } & .btn { width: 100%; } & .wa { background: #1FA855; } & .sm { font-size: 15px; }

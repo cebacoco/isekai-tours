@@ -268,7 +268,7 @@ function build() {
   document.documentElement.lang = lang; document.title = tx("site", "title");
   bar();
   const hero = el("section", { class: "hero" },
-    el("div", { class: "top" }, el("h1", { class: "out y" }, tx("site", "title")), el("p", {}, tx("site", "intro"))),
+    el("div", { class: "top" }, el("h1", { class: "out y" }, tx("site", "title")), el("p", {}, tx("site", "intro")), tx("site", "try") && el("p", { class: "try" }, tx("site", "try"))),
     raft(art("coi1", [0, 26, 816, 180])),
     el("div", { class: "cards" }, Object.keys(TOURS).map(t => el("button", { type: "button", onclick: () => go(t) },
       art(TOURS[t].card[0], TOURS[t].card.slice(1)),
@@ -441,7 +441,7 @@ function openBooking() {
     sum.replaceChildren(...[P[k] && el("p", { class: "pr" }, tx("code", "price") + ": ", el("b", {}, price(k)), " " + tx("code", "per")),
       off > 0 && el("p", {}, el("span", { class: "tag free" }, tx("code", "off").replace("{off}", usd(off)).replace("{code}", code.toUpperCase()))),
       t === "day" && code && freeExtras().length > 0 && el("button", { type: "button", class: "fun", onclick: () => { openGallery("day", "day.extras", true); $("gallery").addEventListener("close", () => { typed.value = keep.code || ""; total(true); }, { once: true }); } },
-        el("span", {}, el("b", {}, tx("code", "fun")), el("small", {}, freeText())), el("u", {}, tx("code", "which"))),
+        el("span", {}, el("b", {}, tx("code", "fun")), el("small", {}, tx("code", "fun_text")), el("u", {}, tx("code", "which")))),
       strange && el("p", { class: "cerr" }, tx("code", "unknown"))].filter(Boolean));
   };
   let wait;   // "we do not know this code" comes after a short pause, so nothing moves while you tap Send

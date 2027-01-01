@@ -18,6 +18,8 @@ title.en = Cébaco island tours
 title.es = Tours a Isla Cébaco
 intro.en = Boat, beach, jungle and fire. Pick your trip.
 intro.es = Bote, playa, selva y fogata. Elige tu viaje.
+try.en = Tap around! Animals, people, fruits, activities: everything tells you more.
+try.es = ¡Toca por todos lados! Animales, gente, frutas, actividades: todo te cuenta más.
 footer.en = Isla Cébaco, Panama
 footer.es = Isla Cébaco, Panamá
 
@@ -33,7 +35,7 @@ gallery_first = lagoon | pool
 ; bookings are sent to this email
 email = cebacoco@isekaisland.com
 ; optional: a partner who also gets every booking
-copy_to =
+copy_to = goblain0x42@gmail.com
 ; optional: number with country code, like 50761234567. Shows a WhatsApp button.
 whatsapp =
 ; the Cebaco Bay mail system (SMTP2GO): the website reads the key from this file of yours, so the key is only in one place
@@ -356,11 +358,13 @@ most.en = Most extras are free
 most.es = Casi todos los extras gratis
 some.en = Some extras are free
 some.es = Algunos extras gratis
-which.en = See which
-which.es = Ver cuáles
+which.en = Tap for more details
+which.es = Toca para más detalles
 ; the button in the booking form, only with a code: it opens the extras
 fun.en = More fun for less :)
 fun.es = Más diversión por menos :)
+fun_text.en = Free extras, on top of the gazillion activities already included.
+fun_text.es = Extras gratis, además del montón de actividades ya incluidas.
 [code.hakuna]
 title.en = Special deals for Hakuna guests
 title.es = Ofertas especiales para huéspedes de Hakuna
@@ -487,10 +491,10 @@ photo = towing | tow
 first = tow-5
 title.en = Water towing
 title.es = Remolque
-text.en = Hold on tight!
-text.es = ¡Agárrate fuerte!
-more.en = On the banana behind our boat|1 round per person is included
-more.es = En la banana detrás de nuestro bote|1 vuelta por persona incluida
+text.en = Hold on tight behind our boat! 1 round per person is included.|This is what we have:
+text.es = ¡Agárrate fuerte detrás de nuestro bote! 1 vuelta por persona incluida.|Esto es lo que tenemos:
+more.en = Banana|Chaos: the big colorful tube with a roof|Rotating UFO|Wakeboard, for experienced riders|Flying dragon: only on the 2-day Cébaco Adventure
+more.es = Banana|Chaos: el inflable grande de colores con techo|UFO giratorio|Wakeboard, con experiencia|Dragón volador: solo en la Aventura Cébaco de 2 días
 
 [day.pool]
 photo = pool
@@ -631,8 +635,10 @@ photo = towing | tow
 first = tow-5
 title.en = Water tow
 title.es = Remolque
-text.en = Hold on tight on the banana behind our boat.
-text.es = Agárrate fuerte en la banana detrás de nuestro bote.
+text.en = Hold on tight behind our boat! This is what we have:
+text.es = ¡Agárrate fuerte detrás de nuestro bote! Esto es lo que tenemos:
+more.en = Banana|Chaos: the big colorful tube with a roof|Rotating UFO|Wakeboard, for experienced riders|Flying dragon: special for this tour, on day two
+more.es = Banana|Chaos: el inflable grande de colores con techo|UFO giratorio|Wakeboard, con experiencia|Dragón volador: especial de este tour, el día dos
 [cebaco.trampoline]
 photo = trampoline
 title.en = Trampoline
@@ -689,7 +695,7 @@ more.en = We fish it with special glowing lures|An exclusive trip, only if you w
 more.es = Pescamos con señuelos brillantes|Un viaje exclusivo, solo si quieres
 moon = new full
 [cebaco.surfing]
-photo = surf | extra-windsurf | extra-sup
+photo = surf
 title.en = Surfing
 title.es = Surf
 text.en = Catch the waves at Playa Grande.
@@ -798,14 +804,14 @@ title.es = Almuerzo
 text.en = At Caña Brava.
 text.es = En Caña Brava.
 [coiba.fun]
-photo = waterfun | tow
+photo = waterfun | tow | extra-windsurf | extra-sup
 first = tow-5
 title.en = Water fun
 title.es = Diversión en el agua
-text.en = Towed water toy, subwing and maybe wakeboard. Trampoline, or just chill.
-text.es = Juguete de remolque, subwing y quizás wakeboard. Trampolín, o solo descansar.
-more.en = Hold on tight, or fly underwater with the subwing|Wakeboard for experienced riders only|Trampoline: max 1 adult or 2 kids at a time
-more.es = Agárrate fuerte, o vuela bajo el agua con el subwing|Wakeboard solo con experiencia|Trampolín: máx. 1 adulto o 2 niños a la vez
+text.en = Hold on tight behind our boat, try the trampoline, or just chill.
+text.es = Agárrate fuerte detrás de nuestro bote, prueba el trampolín, o solo descansa.
+more.en = Banana|Chaos: the big colorful tube with a roof|Rotating UFO|Wakeboard, for experienced riders|Subwing: fly underwater|Trampoline: max 1 adult or 2 kids at a time
+more.es = Banana|Chaos: el inflable grande de colores con techo|UFO giratorio|Wakeboard, con experiencia|Subwing: vuela bajo el agua|Trampolín: máx. 1 adulto o 2 niños a la vez
 
 [coiba.overnight]
 photo = bungalow | welcome
