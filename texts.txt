@@ -1,0 +1,1000 @@
+; ============================================================
+;  ALL TEXTS OF THE WEBSITE ARE IN THIS FILE
+;
+;  name.en = English      name.es = Spanish
+;  |  makes a new line
+;  Empty text or a deleted block = it is not shown on the page
+;  Do not change the names in [brackets]
+;  photo = first part of the file name of the real photos in your
+;          GitHub photo folder: photo = hammocks shows hammocks-1.jpeg,
+;          hammocks-2.jpeg ... No photos there = the drawing is shown.
+;          Two names: photo = towing | tow
+;  more = extra lines in the window that opens, | between the lines
+; ============================================================
+
+[site]
+title.en = Cébaco island tours
+title.es = Tours a Isla Cébaco
+intro.en = Boat, beach, jungle and fire. Pick your trip.
+intro.es = Bote, playa, selva y fogata. Elige tu viaje.
+footer.en = Isla Cébaco, Panama
+footer.es = Isla Cébaco, Panamá
+
+; real photos are read from here (GitHub name/repository and branch)
+photos_repo = cebacoco/img
+photos_branch = main
+; the photos on the raft behind the boat: every photo with this in its name, like beach-gal-1.jpeg
+gallery = -gal-
+; the raft starts with these, then all others in a mixed order
+gallery_first = lagoon | pool
+
+[booking]
+; bookings are sent to this email
+email = cebacoco@isekaisland.com
+; optional: a partner who also gets every booking
+copy_to =
+; optional: number with country code, like 50761234567. Shows a WhatsApp button.
+whatsapp =
+; link of your Google script (see README). With it, the follow-up email works by itself.
+; empty = bookings go out with FormSubmit, without follow-up email
+script =
+; how many days before must people book
+notice_days = 2
+; biggest group
+max_people = 10
+subject = New booking request
+title.en = Book your trip
+title.es = Reserva tu viaje
+tour.en = Which tour?
+tour.es = ¿Qué tour?
+date.en = Day of arrival
+date.es = Día de llegada
+adults.en = Adults
+adults.es = Adultos
+kids.en = Kids
+kids.es = Niños
+name.en = Your name
+name.es = Tu nombre
+mail.en = Your email
+mail.es = Tu correo
+phone.en = Your WhatsApp
+phone.es = Tu WhatsApp
+notes.en = Anything we should know? (optional)
+notes.es = ¿Algo que debamos saber? (opcional)
+send.en = Send request
+send.es = Enviar solicitud
+whatsapp_button.en = Send by WhatsApp
+whatsapp_button.es = Enviar por WhatsApp
+note.en = This is a request, you pay nothing now. We confirm the day and the price with you.
+note.es = Es una solicitud, no pagas nada ahora. Confirmamos contigo el día y el precio.
+too_many.en = We take up to {max} people. For a bigger group, please write to us.
+too_many.es = Llevamos hasta {max} personas. Para un grupo más grande, escríbenos.
+thanks_title.en = Thank you!
+thanks_title.es = ¡Gracias!
+thanks.en = We got your request. Look in your email, we will write to you soon.
+thanks.es = Recibimos tu solicitud. Mira tu correo, te escribimos pronto.
+sending.en = Sending...
+sending.es = Enviando...
+error.en = That did not work. Please try again, or write to us by email.
+error.es = No funcionó. Inténtalo otra vez, o escríbenos por correo.
+preview.en = This is only a preview, nothing was sent. On your own website this request goes out by email.
+preview.es = Esto es solo una vista previa, no se envió nada. En tu propia página esta solicitud sale por correo.
+; the email that the guest gets
+autoreply.en = Hi {name}! We got your request: {tour}, arrival {date}, adults: {adults}, kids: {kids}. We will write to you soon to confirm the day and the price. See you on the island!
+autoreply.es = ¡Hola {name}! Recibimos tu solicitud: {tour}, llegada {date}, adultos: {adults}, niños: {kids}. Te escribimos pronto para confirmar el día y el precio. ¡Nos vemos en la isla!
+
+; ============ FOLLOW-UP EMAIL AND QUESTIONS ============
+
+[followup]
+; how many days after the last day of the tour the email goes out
+days_after = 1
+subject.en = How was your trip to Cébaco?
+subject.es = ¿Cómo estuvo tu viaje a Cébaco?
+text.en = Hi {name}!||Thank you for spending time with us on the island. How was it? It takes one minute and helps us a lot:|{link}||See you again!
+text.es = ¡Hola {name}!||Gracias por pasar tiempo con nosotros en la isla. ¿Cómo estuvo? Toma un minuto y nos ayuda mucho:|{link}||¡Hasta la próxima!
+
+[feedback]
+title.en = How was it?
+title.es = ¿Cómo estuvo?
+send.en = Send
+send.es = Enviar
+thanks.en = Thank you! This helps us to make the next trips better.
+thanks.es = ¡Gracias! Esto nos ayuda a mejorar los próximos viajes.
+preview_button.en = See the questions of the follow-up email
+preview_button.es = Ver las preguntas del correo de seguimiento
+yes.en = Yes
+yes.es = Sí
+no = No
+
+; questions: type = stars, yesno or text. Add [feedback.9] and more if you like.
+[feedback.1]
+type = stars
+title.en = The whole trip
+title.es = Todo el viaje
+[feedback.2]
+type = stars
+title.en = Boat and captain
+title.es = Bote y capitán
+[feedback.3]
+type = stars
+title.en = Food
+title.es = Comida
+[feedback.4]
+type = stars
+title.en = Activities and water toys
+title.es = Actividades y juguetes de agua
+[feedback.5]
+type = text
+title.en = What did you like most?
+title.es = ¿Qué te gustó más?
+[feedback.6]
+type = text
+title.en = What can we do better?
+title.es = ¿Qué podemos mejorar?
+[feedback.7]
+type = yesno
+title.en = Would you tell a friend about us?
+title.es = ¿Nos recomendarías a un amigo?
+[feedback.8]
+type = yesno
+title.en = May we show your words on our website, with your first name?
+title.es = ¿Podemos mostrar tus palabras en nuestra página, con tu nombre?
+
+; the calendar with the best days. The website counts the moon by itself.
+; A block with "moon = half" (or new, full, new full) shows the calendar at the end of its window.
+; moon_title and moon_note in that block = its own texts for the calendar.
+[moon]
+half.en = Best days for clear water
+half.es = Mejores días para agua clara
+new full.en = Good days for night fishing
+new full.es = Buenos días para la pesca de noche
+new.en = Good days for night fishing
+new.es = Buenos días para la pesca de noche
+note new full.en = Around new and full moon the currents are stronger and fish often feed more. At new moon the night is darkest, so the glowing lures stand out most.|We only go when the sea is safe. The captain decides.
+note new full.es = Cerca de la luna nueva y llena hay más corriente y los peces suelen comer más. Con luna nueva la noche es más oscura y los señuelos brillantes se ven mejor.|Solo salimos si el mar está seguro. El capitán decide.
+note new.en = Around the new moon the night is darkest, so the glowing lures stand out most.
+note new.es = Cerca de la luna nueva la noche es más oscura y los señuelos brillantes se ven mejor.
+name half.en = Half moon
+name half.es = Media luna
+name new.en = New moon
+name new.es = Luna nueva
+name full.en = Full moon
+name full.es = Luna llena
+book.en = Book
+book.es = Reservar
+; how many days before and after the moon are still good
+days_around = 2
+
+[words]
+photos.en = Photos
+photos.es = Fotos
+no_photos.en = Our photos are coming soon.
+no_photos.es = Nuestras fotos llegan pronto.
+whole_menu.en = See the whole menu
+whole_menu.es = Ver todo el menú
+book.en = Book
+book.es = Reservar
+menu.en = Menu
+menu.es = Menú
+day1.en = Day one
+day1.es = Día uno
+day2.en = Day two
+day2.es = Día dos
+hint.en = Swipe left and right. Tap anything!
+hint.es = Desliza a los lados. ¡Toca lo que quieras!
+tap.en = Tap anything on the picture
+tap.es = Toca cualquier cosa en el dibujo
+see.en = See the trip
+see.es = Ver el viaje
+close.en = Close
+close.es = Cerrar
+next.en = Next
+next.es = Siguiente
+back.en = Back
+back.es = Atrás
+more.en = Show names
+more.es = Mostrar nombres
+language.en = Español
+language.es = English
+
+; ======================= THE 3 TOURS =======================
+
+[tour.day]
+badge = 1
+short.en = Ocean chill
+short.es = Relax
+title.en = Cébaco Day
+title.es = Día en Cébaco
+text.en = One day at Caña Brava beach, with food, water toys and hammocks.
+text.es = Un día en la playa Caña Brava, con comida, juguetes de agua y hamacas.
+length.en = 1 day
+length.es = 1 día
+; how many days the tour has (used for the follow-up email)
+days = 1
+; write a price here if you want to show it, for example: from $310
+price =
+
+[tour.cebaco]
+badge = 2
+short.en = Dragon ride
+short.es = Dragón
+title.en = Cébaco Adventure: Surf and Dragon
+button.en = Cébaco Adventure
+title.es = Aventura Cébaco: Surf y Dragón
+button.es = Aventura Cébaco
+text.en = Two days on Cébaco: two snorkel spots, night fire, surf at Playa Grande and the dragon ride.
+text.es = Dos días en Cébaco: dos lugares de snorkel, fogata, surf en Playa Grande y el dragón.
+length.en = 2 days, 1 night
+length.es = 2 días, 1 noche
+price =
+; how many days the tour has (used for the follow-up email)
+days = 2
+
+[tour.coiba]
+badge = 2
+short.en = Coiba
+short.es = Coiba
+title.en = Cébaco and Coiba
+title.es = Cébaco y Coiba
+text.en = First day on Cébaco, second day to Coiba: jungle, islands, turtles and sharks.
+text.es = Primer día en Cébaco, segundo día a Coiba: selva, islas, tortugas y tiburones.
+length.en = 2 days, 1 night
+length.es = 2 días, 1 noche
+price =
+days = 2
+
+; ======================= CÉBACO DAY =======================
+
+[day.extras]
+photo = extras
+sub.en = Want more fun?
+sub.es = ¿Quieres más?
+title.en = Extras
+title.es = Extras
+text.en = Your day is already complete. These are options that you pay for.
+text.es = Tu día ya está completo. Estas son opciones que se pagan aparte.
+after.en = They cost us extra gasoline or maintenance, or are easily broken or lost. That is why we ask for an additional fee, to offset the cost. Thank you for understanding!
+after.es = Nos cuestan más gasolina o mantenimiento, o se rompen y se pierden con facilidad. Por eso pedimos un pago adicional, para compensar el costo. ¡Gracias por entender!
+code_label.en = Discount code
+code_label.es = Código de descuento
+code_button.en = Apply
+code_button.es = Aplicar
+code_remove.en = Remove
+code_remove.es = Quitar
+code_wrong.en = We do not know this code. Please check the spelling.
+code_wrong.es = No conocemos este código. Revisa cómo está escrito.
+; Discount codes: [code.hakuna] = the code is hakuna (small letters here, guests can write it as they like).
+; [code.hakuna.1] changes [extra.1] when the code is used. What you leave out stays the same.
+; Everybody can read this file on GitHub, so a code is a friendly deal and not a secret.
+[extra.1]
+photo = extra-towing
+title.en = Extra water towing
+title.es = Remolque extra
+text.en = 1 more round
+text.es = 1 vuelta más
+price = $10
+[extra.2]
+photo = extra-subwing
+title = Subwing
+text.en = 1 round, glide over the reef
+text.es = 1 vuelta, vuela sobre el arrecife
+price = $10
+[extra.3]
+photo = extra-kayak
+title.en = Double kayak
+title.es = Kayak doble
+text.en = 1 hour, for two
+text.es = 1 hora, para dos
+price = $20
+[extra.4]
+photo = extra-clear-kayak
+title.en = Transparent kayak
+title.es = Kayak transparente
+text.en = 1 hour
+text.es = 1 hora
+price = $30
+[extra.5]
+photo = extra-sup
+title.en = SUP board
+title.es = Tabla de SUP
+text.en = 1 hour
+text.es = 1 hora
+price = $15
+[extra.6]
+photo = extra-windsurf
+title = Windsurf
+text.en = 3 hours, experienced riders only
+text.es = 3 horas, solo con experiencia
+price = $60
+[extra.7]
+photo = extra-rock-fishing
+title.en = Rock fishing
+title.es = Pesca en las rocas
+text.en = 1 hour, with rod and lure
+text.es = 1 hora, con caña y señuelo
+price = $10
+[extra.8]
+photo = extra-boat-fishing
+title.en = Boat fishing
+title.es = Pesca en bote
+text.en = 2 hours, rods included
+text.es = 2 horas, cañas incluidas
+price = $100
+[extra.9]
+photo = extra-4x4
+title.en = 4x4 jungle adventure
+title.es = Aventura 4x4 en la selva
+text.en = 1 hour, up to 3 people. 2 viewpoints, coconut chips and water, fruit if we find any
+text.es = 1 hora, hasta 3 personas. 2 miradores, chips de coco, pipa, y fruta si encontramos
+price = $60
+
+[code.hakuna]
+title.en = Special deals for Hakuna guests
+title.es = Ofertas especiales para huéspedes de Hakuna
+text.en = Code applied. We also add it to your booking request.
+text.es = Código aplicado. También lo agregamos a tu solicitud de reserva.
+after.en = The options with a price cost us extra gasoline or maintenance, or are easily broken. That is why we ask for an additional fee, to offset the cost. Thank you for understanding!
+after.es = Las opciones con precio nos cuestan más gasolina o mantenimiento, o se rompen con facilidad. Por eso pedimos un pago adicional, para compensar el costo. ¡Gracias por entender!
+[code.hakuna.1]
+title.en = Water towing
+title.es = Remolque
+text.en = 2 rounds per person
+text.es = 2 vueltas por persona
+price.en = FREE
+price.es = GRATIS
+[code.hakuna.2]
+text.en = As one of your 2 rounds
+text.es = Como una de tus 2 vueltas
+price.en = FREE
+price.es = GRATIS
+[code.hakuna.3]
+price.en = FREE
+price.es = GRATIS
+[code.hakuna.4]
+price.en = FREE
+price.es = GRATIS
+[code.hakuna.5]
+text.en = Included for you
+text.es = Incluida para ti
+price.en = FREE
+price.es = GRATIS
+[code.hakuna.7]
+text.en = With rod and lure
+text.es = Con caña y señuelo
+price.en = FREE
+price.es = GRATIS
+
+[day.slackline]
+photo = slackline
+title = Slackline
+text.en = Keep your balance.
+text.es = Mantén el equilibrio.
+more.en = Between two trees, close to the sand
+more.es = Entre dos árboles, cerca de la arena
+
+[day.shower]
+photo = shower
+title.en = Shower
+title.es = Ducha
+text.en = Rinse off the salt.
+text.es = Quítate la sal.
+[day.hammocks]
+photo = hammocks
+title.en = Hammocks
+title.es = Hamacas
+text.en = 4 of them, in the shade.
+text.es = Son 4, a la sombra.
+more.en = Under our palm roof, a few steps from the sea
+more.es = Bajo nuestro techo de palma, a pocos pasos del mar
+
+[day.trampoline]
+photo = trampoline
+title.en = Trampoline
+title.es = Trampolín
+text.en = Max 1 adult or 2 kids at a time.
+text.es = Máx. 1 adulto o 2 niños a la vez.
+more.en = In the shade of the big tree|Kids and adults are welcome
+more.es = A la sombra del árbol grande|Para niños y adultos
+
+[day.bungalow]
+photo = bungalow
+title = Bungalow
+text.en = If you stay overnight.
+text.es = Si te quedas a dormir.
+[day.skimboard]
+photo = skimboard
+title = Skimboard
+text.en = Slide on the shore.
+text.es = Deslízate en la orilla.
+[day.gym]
+photo = gym
+title.en = Raw beach gym
+title.es = Gimnasio al natural
+text.en = Pull-up bar and weights.
+text.es = Barra y pesas.
+more.en = Free to use|Barbell, dumbbells and kettlebells
+more.es = Gratis|Barra con discos, mancuernas y pesas rusas
+
+[day.food]
+photo = food
+title.en = Fruits and lunch
+title.es = Frutas y almuerzo
+text.en = Brunch, fresh fruit, juices, lunch and a snack are included.
+text.es = Brunch, fruta fresca, jugos, almuerzo y merienda incluidos.
+
+[day.play]
+photo = boomerang
+title.en = Boomerang and frisbee
+title.es = Búmeran y frisbee
+text.en = Throw it, and hope it comes back.
+text.es = Lánzalo, y ojalá regrese.
+[day.power]
+photo = electricity
+title.en = Electricity
+title.es = Electricidad
+text.en = USB charging.
+text.es = Carga USB.
+more.en = For phones and cameras
+more.es = Para teléfonos y cámaras
+
+[day.internet]
+photo = internet
+title = Internet
+text.en = Stay in touch.
+text.es = Sigue conectado.
+more.en = It also works on the beach
+more.es = También funciona en la playa
+
+[day.snorkel]
+photo = snorkel-bay
+title.en = Snorkeling
+title.es = Snorkel
+text.en = Mask, snorkel and short fins are here for you.
+text.es = Máscara, tubo y aletas cortas para ti.
+more.en = Corals of Cébaco bay, straight from the beach|Colorful fish and sometimes a ray|Clearest water around the half moon
+more.es = Corales de la bahía de Cébaco, directo desde la playa|Peces de colores y a veces una raya|El agua está más clara cerca de la media luna
+moon = half
+[day.kayaks]
+photo = kayak
+title.en = Kayaks and bodyboards
+title.es = Kayaks y bodyboards
+text.en = Jump in and paddle.
+text.es = Súbete y rema.
+more.en = One-seater kayaks|Please bring them back to their place after use
+more.es = Kayaks de una persona|Por favor, devuélvelos a su lugar después de usarlos
+
+[day.towing]
+photo = towing | tow
+title.en = Water towing
+title.es = Remolque
+text.en = Hold on tight!
+text.es = ¡Agárrate fuerte!
+more.en = On the banana behind our boat|1 round per person is included
+more.es = En la banana detrás de nuestro bote|1 vuelta por persona incluida
+
+[day.pool]
+photo = pool
+title.en = Beach pool
+title.es = Piscina de playa
+text.en = Neighbour beach, unmatched privacy.
+text.es = Playa vecina, privacidad total.
+more.en = For two, 1.3 to 1.5 m deep|Small crabs live on the rocks around it
+more.es = Para dos, 1.3 a 1.5 m de profundidad|En las rocas viven cangrejos pequeños
+
+[day.lagoon]
+photo = lagoon
+title.en = Lagoon
+title.es = Laguna
+text.en = A calm place to chill with kids, most days.
+text.es = Un lugar tranquilo para estar con niños, casi siempre.
+more.en = Clear or large: moon, rain and season decide|Fresh in rainy season, salty in dry
+more.es = Clara o grande: deciden la luna, la lluvia y la temporada|Dulce en época de lluvia, salada en verano
+
+; ============ CÉBACO ADVENTURE: SURF AND DRAGON (Cébaco, two days) ============
+
+[cebaco.boat]
+photo = boat
+title.en = Boat to Caña Brava
+title.es = Bote a Caña Brava
+text.en = We start with breakfast on the boat.
+text.es = Empezamos con desayuno en el bote.
+[cebaco.trail]
+photo = trail
+title.en = Jungle trail
+title.es = Sendero en la selva
+text.en = With a guide, through the jungle to our fruit forest garden.
+text.es = Con guía, por la selva hasta nuestro bosque de frutas.
+more.en = Papaya, pineapple, oranges, bananas and sugar cane grow here|Tap the trees and the animals to see more
+more.es = Aquí crecen papaya, piña, naranjas, guineos y caña de azúcar|Toca los árboles y los animales para ver más
+[cebaco.fruit]
+photo = fruit
+title.en = Fruits of our garden
+title.es = Frutas de nuestro huerto
+text.en = Papaya, bananas, pineapple, mango and more grow in our fruit forest.
+text.es = En nuestro bosque de frutas crecen papaya, guineos, piña, mango y más.
+more.en = Each fruit has its season|Please ask us before you pick
+more.es = Cada fruta tiene su temporada|Pregúntanos antes de cortar
+[cebaco.bird]
+photo = bird
+title.en = Birds
+title.es = Aves
+text.en = Parrots, falcons, hummingbirds, vultures and pelicans live around here. Look up!
+text.es = Aquí viven loros, halcones, colibríes, gallinazos y pelícanos. ¡Mira hacia arriba!
+[cebaco.iguana]
+photo = land
+title.en = Animals of the jungle
+title.es = Animales de la selva
+text.en = Iguanas, crabs and many small animals live here.
+text.es = Aquí viven iguanas, cangrejos y muchos animales pequeños.
+more.en = Look and take photos, but do not touch or feed them|Wear closed shoes on the trail
+more.es = Mira y toma fotos, pero no los toques ni les des comida|Usa zapatos cerrados en el sendero
+[cebaco.marine]
+photo = marine
+title.en = Big animals of the sea
+title.es = Animales grandes del mar
+text.en = Keep your eyes on the water. With a lot of luck, a whale shark passes by.
+text.es = Mira bien el agua. Con mucha suerte, pasa un tiburón ballena.
+more.en = The biggest fish in the world, and it eats plankton|Nobody can promise it, the sea is wild
+more.es = El pez más grande del mundo, y come plancton|Nadie lo puede prometer, el mar es salvaje
+[cebaco.moon]
+photo = moon
+moon = half
+title.en = Clearest water
+title.es = Agua más clara
+text.en = Around the half moon the tides are gentler, so the sea moves less sand and you see more.
+text.es = Cerca de la media luna las mareas son más suaves: el mar mueve menos arena y se ve más.
+[cebaco.bay]
+photo = snorkel-bay
+title.en = Cébaco bay corals
+title.es = Corales de la bahía
+text.en = Snorkeling straight from our main beach, over the corals.
+text.es = Snorkel directo desde nuestra playa principal, sobre los corales.
+more.en = Optional: dive with the subwing behind the boat. It is snorkeling on steroids!|Move the wing and you fly up and down|Rays, pufferfish and colorful fish|If you look long enough: starfish, eels or a lobster under the rocks|With some luck: a turtle|Clearest water around the half moon, when the tides are gentler|Mask, snorkel and short fins are included
+more.es = Opcional: baja con el subwing detrás del bote. ¡Es snorkel con turbo!|Mueve el ala y vuelas hacia arriba y hacia abajo|Rayas, peces globo y peces de colores|Si miras con calma: estrellas de mar, anguilas o una langosta bajo las rocas|Con suerte: una tortuga|El agua está más clara cerca de la media luna, con mareas más suaves|Máscara, tubo y aletas cortas incluidos
+[cebaco.clear]
+photo = snorkel-caleta
+title.en = Snorkeling at the caleta
+title.es = Snorkel en la caleta
+text.en = Turquoise, shallow water in our small bay.
+text.es = Agua turquesa y poco profunda en nuestra pequeña bahía.
+more.en = The second snorkel spot of the day|Sandy bottom, starfish and small fish|Clearest water around the half moon
+more.es = El segundo lugar de snorkel del día|Fondo de arena, estrellas de mar y peces pequeños|El agua está más clara cerca de la media luna
+[cebaco.shark]
+photo = shark
+title.en = Blacktip sharks
+title.es = Tiburones punta negra
+text.en = They are not at our beach. Blacktip sharks and turtles live about 300 m away.|The sharks here are generally calm and do not interact with people, but they are wild animals.|This is not part of our tour, and we do not recommend swimming or kayaking there. It is relatively far, there can be currents and boats, and there is no lifeguard.|Children must stay at the beach.|If you still decide to go, it is at your own risk, and you must:
+text.es = No están en nuestra playa. Los tiburones punta negra y las tortugas viven a unos 300 m.|Los tiburones aquí suelen ser tranquilos y no interactúan con la gente, pero son animales salvajes.|Esto no es parte de nuestro tour, y no recomendamos nadar ni ir en kayak hasta allá. Es relativamente lejos, puede haber corrientes y botes, y no hay salvavidas.|Los niños deben quedarse en la playa.|Si aun así decides ir, es bajo tu propio riesgo, y debes:
+more.en = Tell us before you go, so we can have the boat ready to help|Use a visible float
+more.es = Avisarnos antes de ir, para tener el bote listo para ayudar|Usar una boya visible
+[cebaco.caleta]
+photo = caleta
+title.en = Caleta finisher
+title.es = Final en la caleta
+time.en = 3 hours
+time.es = 3 horas
+text.en = We stay in the turquoise water with SUP and transparent kayak.
+text.es = Nos quedamos en el agua turquesa con SUP y kayak transparente.
+more.en = With us: fruit, snacks and juices|Lunch comes after, when we are back at Caña Brava
+more.es = Con nosotros: fruta, meriendas y jugos|El almuerzo viene después, de regreso en Caña Brava
+[cebaco.fishing]
+photo = fishing
+title.en = Fishing
+title.es = Pesca
+time.en = optional
+time.es = opcional
+text.en = About 1.5 hours, only for those who want to join. Then we drop you back at the caleta, so you enjoy it too.
+text.es = Como hora y media, solo para quien quiera. Después te llevamos de vuelta a la caleta, para que también la disfrutes.
+moon = half
+moon_title.en = Best days for day fishing
+moon_title.es = Mejores días para pescar de día
+moon_note.en = Around the half moon the sea is calmer and clearer. The boat gets closer to the rocks of Sombrero, and the fish see your lure better.
+moon_note.es = Cerca de la media luna el mar está más tranquilo y claro. El bote se acerca mejor a las rocas de Sombrero y los peces ven mejor tu señuelo.
+[cebaco.lunch]
+photo = lunch
+title.en = Lunch
+title.es = Almuerzo
+text.en = We are back from the caleta and lunch is ready. After that, the chill afternoon starts.
+text.es = Volvemos de la caleta y el almuerzo está listo. Después empieza la tarde tranquila.
+[cebaco.treats]
+photo = treats
+title.en = Afternoon treats
+title.es = Antojos de la tarde
+time.en = ~3 pm
+time.es = ~3 pm
+text.en = They come to you, wherever you chill.
+text.es = Llegan a donde estés descansando.
+more.en = About 3 pm: nice cream|About 4 pm: popcorn|Just a rough plan, we live on island time
+more.es = Como a las 3 pm: nice cream|Como a las 4 pm: millo (palomitas)|Solo es una idea, aquí vivimos con hora de isla
+[cebaco.towing]
+photo = towing | tow
+title.en = Water tow
+title.es = Remolque
+text.en = Hold on tight on the banana behind our boat.
+text.es = Agárrate fuerte en la banana detrás de nuestro bote.
+[cebaco.trampoline]
+photo = trampoline
+title.en = Trampoline
+title.es = Trampolín
+text.en = Jump in the shade, close to the beach.
+text.es = A saltar en la sombra, cerca de la playa.
+more.en = Max 1 adult or 2 kids at a time
+more.es = Máx. 1 adulto o 2 niños a la vez
+[cebaco.gym]
+photo = gym
+title.en = Gym
+title.es = Gym
+text.en = Raw beach gym, free to use.
+text.es = Gimnasio al natural, gratis.
+more.en = Pull-up bar|Barbell, dumbbells and kettlebells
+more.es = Barra para dominadas|Barra con discos, mancuernas y pesas rusas
+[cebaco.lagoon]
+photo = lagoon
+title.en = Lagoon
+title.es = Laguna
+text.en = A calm place to chill with kids, most days.
+text.es = Un lugar tranquilo para estar con niños, casi siempre.
+more.en = Clear or large: moon, rain and season decide|Fresh in rainy season, salty in dry
+more.es = Clara o grande: deciden la luna, la lluvia y la temporada|Dulce en época de lluvia, salada en verano
+[cebaco.hammocks]
+photo = hammocks
+title.en = Hammocks
+title.es = Hamacas
+text.en = 4 of them, in the shade. Doing nothing is also a plan.
+text.es = Son 4, a la sombra. No hacer nada también es un plan.
+[cebaco.overnight]
+photo = bungalow | welcome
+title.en = Overnight
+title.es = La noche
+text.en = Raw, open sleeping in our bungalow: bunk beds, simple bedding, walls of loose thatched leaves. No door and no AC. It is more like camping.|You can also bring your own tent, or sleep in the hammocks.|For the ladies of the group, or anybody who prefers it, we can offer the second floor of our ranchito: max 2 adults and 1 kid.|We specialize in raw adventure: we bring people closer to nature. Our work goes into the activities, healthy food from whole, simple ingredients, and being comfortable in the wild, so you do not have to build a shelter or make fire with wet wood.
+text.es = Dormida rústica y abierta en nuestro bungalow: literas, ropa de cama sencilla, paredes de hojas de palma sueltas. Sin puerta y sin aire acondicionado. Es más como acampar.|También puedes traer tu propia carpa o dormir en las hamacas.|Para las damas del grupo, o para quien lo prefiera, podemos ofrecer el segundo piso de nuestro ranchito: máx. 2 adultos y 1 niño.|Nos especializamos en aventura al natural: acercamos a la gente a la naturaleza. Nuestro trabajo está en las actividades, la comida sana con ingredientes simples y enteros, y en que estés cómodo en plena naturaleza, sin tener que armar un refugio ni hacer fuego con leña mojada.
+more.en = Insects and animals may peek in|You hear the ocean and the jungle|A beautiful night sky with a gazillion stars|All of this is a feature, not a bug. But a bug may come to greet you too! :)|It is as raw as it gets, and it is not for everybody
+more.es = Insectos y animales pueden asomarse|Escuchas el mar y la selva|Un cielo hermoso con un montón de estrellas|Todo esto es parte de la experiencia, no un error. ¡Pero algún bicho puede venir a saludarte! :)|Es lo más natural que hay, y no es para todos
+[cebaco.campfire]
+photo = campfire
+title.en = Campfire
+title.es = Fogata
+text.en = Island style: no catch, no cook! What you catch goes on the fire.
+text.es = Al estilo isla: ¡si no pescas, no hay pescado! Lo que pesques va al fuego.
+more.en = This is how we live on the island, and it is part of the experience|No fish today? There are always patacones, and vegetables to cook over the fire
+more.es = Así vivimos en la isla, y es parte de la experiencia|¿Hoy no hubo pesca? Siempre hay patacones, y vegetales para cocinar en el fuego
+[cebaco.sombrero]
+photo = sombrero
+title.en = Sombrero by night
+title.es = Sombrero de noche
+text.en = Our famous rock is full of life after dark.
+text.es = Nuestra roca famosa está llena de vida de noche.
+more.en = We fish it with special glowing lures|An exclusive trip, only if you want it
+more.es = Pescamos con señuelos brillantes|Un viaje exclusivo, solo si quieres
+price = +$100
+moon = new full
+[cebaco.surfing]
+photo = surf
+title.en = Surfing
+title.es = Surf
+text.en = Catch the waves at Playa Grande.
+text.es = Atrapa las olas en Playa Grande.
+more.en = In the morning of day two
+more.es = En la mañana del día dos
+[cebaco.dragon]
+photo = dragon
+title.en = Riding a dragon
+title.es = Montar un dragón
+time.en = highlight
+time.es = lo mejor
+text.en = The boat speeds up and the dragon lifts off.
+text.es = El bote acelera y el dragón despega.
+more.en = At Playa Grande|1 or 2 riders at a time
+more.es = En Playa Grande|1 o 2 personas a la vez
+[cebaco.home]
+photo = home
+title.en = Heading home
+title.es = Regreso a casa
+text.en = Boat to Palo Seco, then on to Torio.
+text.es = Bote a Palo Seco, y luego a Torio.
+
+; ==================== CÉBACO AND COIBA ====================
+
+[coiba.boat]
+photo = boat
+title.en = Boat to Caña Brava
+title.es = Bote a Caña Brava
+text.en = Breakfast on the boat.
+text.es = Desayuno en el bote.
+[coiba.welcome]
+photo = welcome
+title.en = Welcome
+title.es = Bienvenidos
+text.en = Drop your luggage, then we show you around the place.
+text.es = Deja tu equipaje y te mostramos el lugar.
+[coiba.trail]
+photo = trail
+title.en = Jungle trail
+title.es = Sendero en la selva
+text.en = Walk through the jungle to our fruit forest garden.
+text.es = Camina por la selva hasta nuestro bosque de frutas.
+more.en = Papaya, pineapple, oranges, bananas and sugar cane grow here
+more.es = Aquí crecen papaya, piña, naranjas, guineos y caña de azúcar
+
+[coiba.fruit]
+photo = fruit
+title.en = Fruits of our garden
+title.es = Frutas de nuestro huerto
+text.en = Papaya, bananas, pineapple, mango and more grow in our fruit forest.
+text.es = En nuestro bosque de frutas crecen papaya, guineos, piña, mango y más.
+more.en = Each fruit has its season|Please ask us before you pick
+more.es = Cada fruta tiene su temporada|Pregúntanos antes de cortar
+[coiba.bird]
+photo = bird
+title.en = Birds
+title.es = Aves
+text.en = Parrots, falcons, hummingbirds, vultures and pelicans live around here. Look up!
+text.es = Aquí viven loros, halcones, colibríes, gallinazos y pelícanos. ¡Mira hacia arriba!
+[coiba.iguana]
+photo = land
+title.en = Animals of the jungle
+title.es = Animales de la selva
+text.en = Iguanas, crabs and many small animals live here.
+text.es = Aquí viven iguanas, cangrejos y muchos animales pequeños.
+more.en = Look and take photos, but do not touch or feed them|Wear closed shoes on the trail
+more.es = Mira y toma fotos, pero no los toques ni les des comida|Usa zapatos cerrados en el sendero
+[coiba.marine]
+photo = marine
+title.en = Big animals of the sea
+title.es = Animales grandes del mar
+text.en = Keep your eyes on the water. With a lot of luck, a whale shark passes by.
+text.es = Mira bien el agua. Con mucha suerte, pasa un tiburón ballena.
+more.en = The biggest fish in the world, and it eats plankton|Nobody can promise it, the sea is wild
+more.es = El pez más grande del mundo, y come plancton|Nadie lo puede prometer, el mar es salvaje
+
+[coiba.caleta]
+photo = caleta
+title = Caleta
+time.en = 2–3 hours
+time.es = 2–3 horas
+text.en = Chill in the turquoise water with snorkeling, kayak, SUP and fresh fruit.
+text.es = Relájate en el agua turquesa con snorkel, kayak, SUP y fruta fresca.
+more.en = Snorkel over sand: starfish and small fish|Shallow water, easy for beginners|Mask, snorkel and short fins are included
+more.es = Snorkel sobre arena: estrellas de mar y peces pequeños|Agua poco profunda, fácil para empezar|Máscara, tubo y aletas cortas incluidos
+
+[coiba.fishing]
+photo = fishing
+title.en = Fishing
+title.es = Pesca
+time.en = optional
+time.es = opcional
+text.en = About 1.5 hours, only for those who want to join. Then we drop you back at the caleta, so you enjoy it too.
+text.es = Como hora y media, solo para quien quiera. Después te llevamos de vuelta a la caleta, para que también la disfrutes.
+moon = half
+moon_title.en = Best days for day fishing
+moon_title.es = Mejores días para pescar de día
+moon_note.en = Around the half moon the sea is calmer and clearer. The boat gets closer to the rocks of Sombrero, and the fish see your lure better.
+moon_note.es = Cerca de la media luna el mar está más tranquilo y claro. El bote se acerca mejor a las rocas de Sombrero y los peces ven mejor tu señuelo.
+[coiba.lunch]
+photo = lunch
+title.en = Lunch
+title.es = Almuerzo
+text.en = At Caña Brava.
+text.es = En Caña Brava.
+[coiba.fun]
+photo = waterfun
+title.en = Water fun
+title.es = Diversión en el agua
+text.en = Towed water toy, subwing and maybe wakeboard. Trampoline, or just chill.
+text.es = Juguete de remolque, subwing y quizás wakeboard. Trampolín, o solo descansar.
+more.en = Hold on tight, or fly underwater with the subwing|Wakeboard for experienced riders only|Trampoline: max 1 adult or 2 kids at a time
+more.es = Agárrate fuerte, o vuela bajo el agua con el subwing|Wakeboard solo con experiencia|Trampolín: máx. 1 adulto o 2 niños a la vez
+
+[coiba.overnight]
+photo = bungalow | welcome
+title.en = Overnight
+title.es = La noche
+text.en = Raw, open sleeping in our bungalow: bunk beds, simple bedding, walls of loose thatched leaves. No door and no AC. It is more like camping.|You can also bring your own tent, or sleep in the hammocks.|For the ladies of the group, or anybody who prefers it, we can offer the second floor of our ranchito: max 2 adults and 1 kid.|We specialize in raw adventure: we bring people closer to nature. Our work goes into the activities, healthy food from whole, simple ingredients, and being comfortable in the wild, so you do not have to build a shelter or make fire with wet wood.
+text.es = Dormida rústica y abierta en nuestro bungalow: literas, ropa de cama sencilla, paredes de hojas de palma sueltas. Sin puerta y sin aire acondicionado. Es más como acampar.|También puedes traer tu propia carpa o dormir en las hamacas.|Para las damas del grupo, o para quien lo prefiera, podemos ofrecer el segundo piso de nuestro ranchito: máx. 2 adultos y 1 niño.|Nos especializamos en aventura al natural: acercamos a la gente a la naturaleza. Nuestro trabajo está en las actividades, la comida sana con ingredientes simples y enteros, y en que estés cómodo en plena naturaleza, sin tener que armar un refugio ni hacer fuego con leña mojada.
+more.en = Insects and animals may peek in|You hear the ocean and the jungle|A beautiful night sky with a gazillion stars|All of this is a feature, not a bug. But a bug may come to greet you too! :)|It is as raw as it gets, and it is not for everybody
+more.es = Insectos y animales pueden asomarse|Escuchas el mar y la selva|Un cielo hermoso con un montón de estrellas|Todo esto es parte de la experiencia, no un error. ¡Pero algún bicho puede venir a saludarte! :)|Es lo más natural que hay, y no es para todos
+[coiba.campfire]
+photo = campfire
+title.en = Campfire
+title.es = Fogata
+text.en = Island style: no catch, no cook! What you catch goes on the fire.
+text.es = Al estilo isla: ¡si no pescas, no hay pescado! Lo que pesques va al fuego.
+more.en = This is how we live on the island, and it is part of the experience|No fish today? There are always patacones, and vegetables to cook over the fire
+more.es = Así vivimos en la isla, y es parte de la experiencia|¿Hoy no hubo pesca? Siempre hay patacones, y vegetales para cocinar en el fuego
+
+[coiba.ready]
+photo = sunrise
+title.en = Be ready
+title.es = Estar listos
+time = 5:30 am
+text.en = First part of breakfast: hojaldre and boiled eggs.|The second part comes on the boat.
+text.es = Primera parte del desayuno: hojaldre y huevos duros.|La segunda parte viene en el bote.
+[coiba.toboat]
+photo = coiba-boat
+title.en = Boat to Coiba
+title.es = Bote a Coiba
+time = 6 am
+text.en = Second part of breakfast, on the boat: oats with peanut butter and bananas.
+text.es = Segunda parte del desayuno, en el bote: avena con mantequilla de maní y guineo.
+more.en = Island time: the hours are approximate, but we stay close to them
+more.es = Hora de isla: las horas son aproximadas, pero nos mantenemos cerca
+[coiba.inland]
+photo = coiba-jungle
+title.en = Coiba jungle tour
+title.es = Tour por la selva de Coiba
+time = 8–9 am
+text.en = We walk inland and look for monkeys and crocodiles.
+text.es = Caminamos por la isla y buscamos monos y cocodrilos.
+more.en = They are wild animals: keep your distance and do not feed them|Bring closed shoes, water and insect repellent
+more.es = Son animales salvajes: mantén la distancia y no les des comida|Trae zapatos cerrados, agua y repelente
+[coiba.coco]
+photo = coiba-coco
+title.en = Coco island
+title.es = Isla Coco
+text.en = Snorkeling in clear water, then lunch on the beach.
+text.es = Snorkel en agua clara y después almuerzo en la playa.
+more.en = Turtles|Sharks|Many kinds of fish|Mask, snorkel and short fins are included
+more.es = Tortugas|Tiburones|Muchas especies de peces|Máscara, tubo y aletas cortas incluidos
+[coiba.macheta]
+photo = coiba-macheta
+title = Macheta
+text.en = A smaller island without a beach. We drop you off from the boat to snorkel. Back on board: fruit and snacks.
+text.es = Una isla más pequeña, sin playa. Te dejamos desde el bote para hacer snorkel. De vuelta a bordo: fruta y meriendas.
+more.en = Turtles|Sharks|Many kinds of fish
+more.es = Tortugas|Tiburones|Muchas especies de peces
+
+[coiba.pack]
+photo = coiba-beach
+title.en = Pack up and head back
+title.es = Recoger y regresar
+time = 1 pm
+text.en = Popcorn and watermelon for the ride.
+text.es = Millo y sandía para el camino.
+[coiba.things]
+photo = luggage
+title = Cébaco
+time = 3 pm
+text.en = Pick up our things and eat cut papaya and pineapple.
+text.es = Recogemos nuestras cosas y comemos papaya y piña cortadas.
+[coiba.home]
+photo = home
+title = Palo Seco
+time = 4–5 pm
+text.en = Then back to Torio.
+text.es = Después, de vuelta a Torio.
+
+; ========================= MENUS =========================
+
+[menu.day.brunch]
+photo = dish-oats
+title.en = Breakfast / brunch
+title.es = Desayuno / brunch
+text.en = Whole oat porridge with banana slices.
+text.es = Avena integral con guineo en rodajas.
+[menu.day.fruit]
+photo = dish-fruit
+title.en = Fresh fruit
+title.es = Fruta fresca
+text.en = Pineapple, papaya and bananas.
+text.es = Piña, papaya y guineos.
+[menu.day.juice]
+photo = dish-juice
+title.en = Juices
+title.es = Jugos
+text.en = Orange with pineapple.
+text.es = Naranja con piña.
+[menu.day.lunch]
+photo = dish-soup
+title.en = Lunch
+title.es = Almuerzo
+text.en = Lentil soup with potato, garlic, onion, vegetables and spices.
+text.es = Sopa de lentejas con papa, ajo, cebolla, vegetales y especias.
+[menu.day.snack]
+photo = dish-popcorn
+title.en = Snack
+title.es = Merienda
+text.en = Popcorn.
+text.es = Palomitas (millo).
+
+[menu.first.breakfast]
+photo = dish-bollo
+title.en = Breakfast on the boat
+title.es = Desayuno en el bote
+text.en = Bollo panameño: soft corn roll, steamed in a banana leaf.
+text.es = Bollo panameño: masa de maíz suave, al vapor en hoja.
+[menu.first.juice]
+photo = dish-juice
+title.en = Welcome juices
+title.es = Jugos de bienvenida
+text.en = Pineapple, orange, sugar cane and lemon water.|To snack: sliced papaya and pineapple.
+text.es = Piña, naranja, caña y agua de limón.|Para picar: papaya y piña en rodajas.
+[menu.first.caleta]
+photo = dish-caleta
+title.en = At the caleta
+title.es = En la caleta
+text.en = Fruit, snacks and juices.
+text.es = Fruta, meriendas y jugos.
+[menu.first.lunch]
+photo = dish-lentils
+title.en = Lunch at Caña Brava
+title.es = Almuerzo en Caña Brava
+text.en = Lentils and rice, cooked sweet plantain, avocado and tomato, fresh coconut water.
+text.es = Lentejas y arroz, plátano maduro cocido, aguacate y tomate, pipa fría.
+[menu.first.snack]
+photo = dish-nicecream
+title.en = Nice cream and popcorn
+title.es = Nice cream y millo
+text.en = Ice cream made of frozen strawberries, frozen bananas and coconut milk.|Popcorn: non-GMO corn, a splash of coconut oil, no salt.
+text.es = Helado de fresas y guineos congelados, con leche de coco.|Millo (palomitas): maíz no transgénico, un toque de aceite de coco, sin sal.
+[menu.first.dinner]
+photo = dish-patacones
+title.en = Dinner by the fire
+title.es = Cena junto al fuego
+text.en = We prepare patacones (crispy fried green plantain).
+text.es = Nosotros preparamos patacones.
+[menu.first.fire]
+photo = dish-vegetables
+title.en = You cook over the fire
+title.es = Ustedes cocinan al fuego
+text.en = Fresh vegetables, sweet potatoes, potatoes, taro, ñampí and tempeh. The captain can help with the fire.|No catch, no cook: catch a fish and it goes on the fire. No fish? We may try for shrimp in the evening.
+text.es = Vegetales frescos, camote, papa, otoe, ñampí y tempeh. El capitán puede ayudar a encender el fuego.|Sin pesca no hay pescado: lo que pesques va al fuego. ¿Nada? Quizás probamos con camarones en la noche.
+
+[menu.coiba.oats]
+photo = dish-oats
+title.en = Oats on the boat
+title.es = Avena en el bote
+text.en = Whole grain oats with coconut milk, peanut butter and bananas.|The peanut butter is made on the island: pure peanuts, no salt, nothing added.
+text.es = Avena integral con leche de coco, mantequilla de maní y guineo.|La mantequilla de maní se hace en la isla: puro maní, sin sal, nada añadido.
+[menu.coiba.macheta]
+photo = dish-macheta
+title.en = Boat snack at Macheta
+title.es = Merienda en Macheta
+text.en = Fruit and snacks.
+text.es = Fruta y meriendas.
+[menu.coiba.back]
+photo = dish-watermelon
+title.en = On the way back
+title.es = En el regreso
+text.en = Popcorn and watermelon.
+text.es = Millo y sandía.
+[menu.coiba.cebaco]
+photo = dish-papaya
+title.en = Back at Cébaco
+title.es = De vuelta en Cébaco
+text.en = Cut fruit: papaya and pineapple.
+text.es = Fruta cortada: papaya y piña.
+[menu.second.hojaldre]
+photo = dish-hojaldre
+title = Hojaldre
+text.en = Panamanian fried bread.
+text.es = Pan frito panameño.
+[menu.second.eggs]
+photo = dish-eggs
+title.en = Boiled eggs
+title.es = Huevos duros
+text.en = Local hens, free to roam by day.
+text.es = Gallinas locales, sueltas durante el día.
+[menu.second.peanut]
+photo = dish-peanutbutter
+title.en = Peanut butter
+title.es = Mantequilla de maní
+text.en = Made on the island: pure peanuts, no salt, nothing added.
+text.es = Hecha en la isla: puro maní, sin sal, nada añadido.
+[menu.second.oats]
+photo = dish-oats
+title.en = Oat porridge
+title.es = Avena caliente
+text.en = Only whole grain oats and coconut milk, no added sugar.|On the side, if you like: crushed nuts and dates.
+text.es = Solo avena integral y leche de coco, sin azúcar añadida.|Aparte, si quieres: nueces picadas y dátiles.
+[menu.second.snack]
+photo = dish-popcorn
+title.en = Boat snack
+title.es = Merienda en el bote
+text.en = Popcorn, fruit and juices.
+text.es = Millo, fruta y jugos.
+[menu.second.lunch]
+photo = dish-yuca
+title.en = Lunch
+title.es = Almuerzo
+text.en = Yuca (cassava), split peas and vegetables.
+text.es = Yuca, arvejas partidas y vegetales.

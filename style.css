@@ -1,0 +1,256 @@
+@layer base, bar, page, scene, moves, dialogs;
+@property --b1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --b2 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --b3 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@font-face { font-family: "Luckiest Guy"; src: url(fonts/luckiest-guy-latin-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Rubik; src: url(fonts/rubik-latin-400-normal.woff2); font-weight: 400; font-display: swap; }
+@font-face { font-family: Rubik; src: url(fonts/rubik-latin-700-normal.woff2); font-weight: 700; font-display: swap; }
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ink: #2A1A14; --cream: #FFF6DC; --sand: #F2D7A2; --yellow: #FFD03A; --orange: #FF6A33;
+    --sky: #1F9BEA; --sea: #1C9CBF; --navy: #16243F;
+    --bar: 60px; --dock: 68px;
+    interpolate-size: allow-keywords;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--navy); color: var(--ink); font: 17px/1.45 Rubik, system-ui, sans-serif; overflow-x: clip; }
+  h1, h2, h3, p { margin: 0; }
+  .hero p, .head p, .bubble { text-wrap: balance; }
+  h1, h2, h3, .big { font-family: "Luckiest Guy", Impact, sans-serif; font-weight: 400; line-height: 1.05; text-transform: uppercase; text-wrap: balance; }
+  img { display: block; }
+  [hidden] { display: none !important; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 4px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--ink); }
+  .out { color: #fff; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
+  .out.y { color: var(--yellow); } .out.o { color: #FF8A4C; }
+  .tag { display: inline-block; padding: 1px 10px 2px; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); font: 700 15px/1.4 Rubik, sans-serif; text-transform: none; white-space: nowrap; }
+  .btn { min-height: 50px; padding: 8px 22px; border: 3px solid var(--ink); border-radius: 16px 12px 18px 11px; background: var(--orange); color: #fff; font: 400 22px/1.1 "Luckiest Guy", Impact, sans-serif; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; box-shadow: -4px 4px 0 var(--navy);
+    &:active { translate: -2px 2px; box-shadow: -2px 2px 0 var(--navy); } }
+}
+
+@layer bar {
+  #bar {
+    position: sticky; top: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; padding: 5px 8px;
+    background: var(--cream); border-bottom: 3px solid var(--ink);
+    & button { flex: 0 1 74px; min-height: 48px; border-radius: 14px; display: grid; justify-items: center; align-content: start; position: relative; }
+    & img { width: 46px; height: 46px; transition: scale .2s; }
+    & .n { height: 0; overflow: clip; font-size: 13px; font-weight: 700; line-height: 1.15; text-align: center; transition: height .25s; }
+    & i { position: absolute; left: calc(50% + 10px); top: 27px; min-width: 20px; height: 20px; border-radius: 99px; border: 2px solid var(--ink); background: #fff; font: 700 12px/16px Rubik, sans-serif; text-align: center; }
+    & [aria-current=true] { background: #8EE3EA; & img { scale: 1.08; } }
+    & .food { margin-left: 6px; }
+    & .food::before { content: ""; position: absolute; left: -7px; top: 6px; height: 36px; border-left: 2px dashed #B79A72; }
+    & .more { flex: 0 0 40px; & svg { width: 26px; height: 46px; transition: rotate .25s; } }
+    & .lang { flex: 0 0 40px; font-weight: 700; font-size: 15px; align-content: center; }
+    &.open { & .n { height: auto; padding-bottom: 3px; } & .more svg { rotate: 180deg; } }
+  }
+  #book { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; min-height: var(--dock); padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); background: var(--navy);
+    & span { display: grid; place-items: center; max-width: 460px; margin: auto; padding-top: 11px; } }
+}
+
+@layer page {
+  .hero { background: linear-gradient(var(--sky), #7CC9F4 62%, transparent 62%) , var(--sand); text-align: center;
+    & .top { padding: 26px 16px 8px; }
+    & h1 { font-size: clamp(40px, 12vw, 76px); -webkit-text-stroke-width: 9px; }
+    & .top p { margin-top: 10px; font-weight: 700; font-size: 18px; color: var(--ink); }
+    & > .art { width: 100%; }
+  }
+  .cards { display: grid; gap: 16px; padding: 20px 16px 32px; max-width: 1100px; margin: auto; background: var(--sand);
+    & button { display: block; text-align: left; background: var(--cream); border: 3px solid var(--ink); border-radius: 18px 13px 20px 12px; box-shadow: -5px 5px 0 var(--navy); overflow: clip; }
+    & .t { display: block; padding: 11px 15px 14px; }
+    & h2 { font-size: 23px; margin-bottom: 4px; } & p { font-size: 16px; line-height: 1.35; margin-bottom: 7px; }
+    & .art { border-bottom: 3px solid var(--ink); }
+  }
+  main { overflow-x: clip; }
+  .tour { position: relative; }
+  .head { background: var(--sky); padding: 34px 16px 14px; text-align: center;
+    & h2 { font-size: clamp(36px, 10.5vw, 66px); -webkit-text-stroke-width: 8px; }
+    & p { max-width: 34em; margin: 10px auto 12px; font-weight: 700; }
+    & .hint { margin: 12px auto 0; font-size: 15px; font-weight: 400; }
+  }
+  .strip + .head { padding-top: 58px; }
+  .days { display: grid; max-width: 900px; margin: auto; }
+  footer { color: #fff; text-align: center; padding: 30px 16px calc(var(--dock) + 34px); & a { color: #FFE08A; overflow-wrap: anywhere; } }
+  @media (min-width: 800px) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
+  }
+}
+
+@layer scene {
+  .art { position: relative; overflow: clip; container-type: inline-size;
+    & .in { position: absolute; }
+    & .in > * { position: absolute; }
+    & .bg { inset: 0; width: 100%; height: 100%; }
+    & .sp { height: auto; will-change: transform; pointer-events: none; }
+    & .gl { border-radius: 50%; aspect-ratio: 1; translate: -50% -50%; mix-blend-mode: screen; pointer-events: none; }
+  }
+  .spot { z-index: 1; border-radius: 18px;
+    & b { position: absolute; translate: -50% -50%; padding: 4px 10px 3px; white-space: nowrap; background: var(--cream); border: 2.5px solid var(--ink); border-radius: 12px 9px 13px 8px; box-shadow: -3px 3px 0 var(--navy); font: 400 clamp(12.5px, 2.1cqw, 21px)/1.15 "Luckiest Guy", sans-serif; text-transform: uppercase; }
+    & em { font-style: normal; color: #C2410C; }
+    & b img { display: inline-block; width: 1.5em; height: 1.5em; margin: -.3em .25em -.3em -.35em; vertical-align: middle; }
+    & b .moon { display: inline-block; width: 1.9em; height: 1.9em; margin: -.5em .35em -.5em -.3em; vertical-align: middle; }
+    & b.sign.sign { display: grid; justify-items: center; padding: 7px 18px 6px; background: var(--yellow); border-width: 3.5px; rotate: 2deg; font-size: clamp(27px, 3.1cqw, 50px); color: var(--orange); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; & small { font-size: .46em; color: var(--ink); -webkit-text-stroke: 0; } }
+    & .small { padding: 0; border: 0; background: none; box-shadow: none; font-size: clamp(10.5px, 2.05cqw, 19px); }
+    &:active b { scale: .94; }
+  }
+  .daytag { position: absolute; z-index: 2; left: 3.5%; top: 2.2%; font-size: clamp(32px, 9.4cqw, 76px); rotate: -5deg; pointer-events: none; }
+
+  /* The beach is wider than a phone: it glides left and right by itself */
+  .pan { --sh: calc(100svh - var(--bar) - var(--dock) - 34px); --tw: calc(var(--sh) * 1632 / 1056); position: relative;
+    padding-bottom: clamp(20px, 6vw, 30px); background: #2BA9BE;
+    & .stage { overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; &::-webkit-scrollbar { display: none; } }
+    & .art { width: var(--tw); height: var(--sh); }
+    & .spot b { font-size: clamp(12.5px, 1.25cqw, 19px); }
+    & .bubble { position: absolute; left: 50%; top: 12px; translate: -50% 0; width: max-content; max-width: 92%; padding: 6px 14px; border-radius: 99px; background: var(--navy); color: #fff; font-size: 14px; line-height: 1.3; text-align: center; pointer-events: none; z-index: 3; transition: opacity .4s; }
+    &.moved .bubble { opacity: 0; }
+  }
+  @media (min-aspect-ratio: 4/3) { .pan .art { width: 100%; height: auto; aspect-ratio: 1632/1056; } .pan .bubble { display: none; } }
+
+  .raft { position: absolute; z-index: 2; pointer-events: none; animation: var(--a) var(--d) ease-in-out infinite alternate;
+    & button { position: absolute; pointer-events: auto; &::before { content: ""; position: absolute; inset: -30px 20% -14px -10px; } }
+    & img { width: 100%; height: 100%; }
+    & b { position: absolute; left: 30%; top: 2%; translate: -50% -100%; padding: 4px 11px 3px; background: var(--yellow); border: 2.5px solid var(--ink); border-radius: 12px 9px 13px 8px; box-shadow: -3px 3px 0 var(--navy); font: 400 clamp(14px, 3.6vw, 24px)/1.15 "Luckiest Guy", sans-serif; text-transform: uppercase; white-space: nowrap; }
+  }
+
+  /* Funny strips: here one tour ends and the next one starts */
+  .strip { --h: clamp(190px, 46vw, 330px); --u: calc(var(--h) / 300); position: relative; z-index: 2; height: var(--h);
+    & .in2 { position: absolute; inset: 0; overflow: clip; background: linear-gradient(#5DBBF5, #D6F2FD 42%); }
+    & .crack { --c: clamp(44px, 12vw, 64px); position: absolute; z-index: 1; left: 0; right: 0; height: var(--c); overflow: clip; overflow-clip-margin: 6px; display: flex; pointer-events: none; & img { height: 100%; width: calc(var(--c) * 7.5); max-width: none; flex: none; } &.up { top: calc(var(--c) * -.5); } &.low { bottom: calc(var(--c) * -.5); & img { translate: -37% 0; } } }
+    &.go .crack { animation: quake .11s linear 9 alternate; }
+    & .tiles { position: absolute; inset: 0 auto 0 0; display: flex; & img { height: var(--h); width: calc(var(--u) * 600); max-width: none; flex: none; margin-right: -1px; } }
+    & .run { position: absolute; inset: 0 auto 0 0; & img { position: absolute; max-width: none; } }
+    &.go .tiles { animation: tiles var(--td) linear infinite; } &.go .run { animation: run var(--rd) linear infinite; animation-delay: var(--rw); }
+    &:not(.go) .run * { animation-play-state: paused; }
+  }
+  @keyframes quake { from { transform: translate(-3px, 2px) rotate(-.35deg); } to { transform: translate(3px, -3px) rotate(.35deg); } }
+  @keyframes tiles { to { transform: translateX(calc(var(--u) * -600 + 1px)); } }
+  @keyframes run { from { transform: translateX(calc(var(--long) * -1 * var(--u))); } to { transform: translateX(100vw); } }
+  .wave { --long: 800; --rd: 9s; --rw: -2.2s; --td: 7s; & .run { transform: translateX(calc(var(--u) * -330)); &::before { content: ""; position: absolute; right: 100%; } } }
+  .ridebob { mask: linear-gradient(90deg, #0000, #000 30%); animation: ridebob 1.4s ease-in-out infinite alternate; transform-origin: 70% 100%; } @keyframes ridebob { from { transform: translateY(1.5%) rotate(-.7deg); } to { transform: translateY(-1%) rotate(.8deg); } }
+  .chase { --long: 1180; --rd: 10s; --rw: -3.6s; --td: 2.6s; & .run { transform: translateX(calc(var(--u) * -560)); } }
+  .tow { transform-origin: 100% 100%; animation: tow .34s ease-in-out infinite alternate; } @keyframes tow { from { transform: rotate(-.35deg); } to { transform: rotate(.5deg); } }
+  .ram { animation: ram .55s ease-in-out infinite alternate; &.two { animation-duration: .43s; } } @keyframes ram { from { transform: translateX(-9%) rotate(3deg); } to { transform: translateX(13%) rotate(-5deg); } }
+  .panic { transform-origin: 95% 55%; animation: panic .16s ease-in-out infinite alternate; } @keyframes panic { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+  /* dolphin: a soft wave, out of the water and back in, always above the shark */
+  .leap { animation: leap 3s linear infinite; } @keyframes leap { 0% { transform: translateY(54.0%) rotate(-0.0deg); } 6.25% { transform: translateY(49.6%) rotate(-9.2deg); } 12.5% { transform: translateY(37.0%) rotate(-17.0deg); } 18.75% { transform: translateY(18.2%) rotate(-22.2deg); } 25% { transform: translateY(-4.0%) rotate(-24.0deg); } 31.25% { transform: translateY(-26.2%) rotate(-22.2deg); } 37.5% { transform: translateY(-45.0%) rotate(-17.0deg); } 43.75% { transform: translateY(-57.6%) rotate(-9.2deg); } 50% { transform: translateY(-62.0%) rotate(-0.0deg); } 56.25% { transform: translateY(-57.6%) rotate(9.2deg); } 62.5% { transform: translateY(-45.0%) rotate(17.0deg); } 68.75% { transform: translateY(-26.2%) rotate(22.2deg); } 75% { transform: translateY(-4.0%) rotate(24.0deg); } 81.25% { transform: translateY(18.2%) rotate(22.2deg); } 87.5% { transform: translateY(37.0%) rotate(17.0deg); } 93.75% { transform: translateY(49.6%) rotate(9.2deg); } 100% { transform: translateY(54.0%) rotate(0.0deg); } }
+  .flyfish { animation: flyfish 2.3s ease-in-out infinite; &.b { animation-duration: 1.9s; animation-delay: -.8s; } &.c { animation-duration: 2.7s; animation-delay: -1.6s; } } @keyframes flyfish { 0%, 100% { transform: translate(-22%, 30%) rotate(7deg); } 35% { transform: translate(8%, -28%) rotate(-9deg); } 70% { transform: translate(30%, -14%) rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { .raft { animation: none; } .strip :is(.tiles, .run, .crack, img) { animation: none !important; } }
+}
+
+@layer moves {
+  .sp, .gl, .top { animation: var(--a, none) var(--d, 4s) ease-in-out infinite alternate; animation-delay: var(--w, 0s); }
+  .still :is(.sp, .gl, .top, .steam, .raft) { animation-play-state: paused; }
+  .bob { --a: bob; --d: 1.7s; } @keyframes bob { from { transform: translateY(-1.6%) rotate(-.8deg); } to { transform: translateY(1.8%) rotate(1deg); } }
+  .drive { --a: drive; --d: 7s; } @keyframes drive { 0% { transform: translate(-34%, 0) rotate(-1.2deg); } 25% { transform: translate(-24%, 1.5%) rotate(.6deg); } 50% { transform: translate(-15%, -1%) rotate(-1deg); } 75% { transform: translate(-6%, 1.5%) rotate(.6deg); } 100% { transform: translate(2%, 0) rotate(-1deg); } }
+  .driveback { --a: driveback; --d: 7s; } @keyframes driveback { 0% { transform: translate(12%, 0) rotate(1deg); } 50% { transform: translate(-10%, 1.5%) rotate(-.6deg); } 100% { transform: translate(-32%, 0) rotate(1deg); } }
+  .dragon { --a: dragon; --d: 2.1s; } @keyframes dragon { from { transform: translateY(9%) rotate(4deg); } 55% { transform: translateY(-7%) rotate(-5deg); } to { transform: translateY(-11%) rotate(-2deg); } }
+  .surfing { --a: surfing; --d: 2.4s; } @keyframes surfing { from { transform: translate(-16%, 10%) rotate(5deg); } to { transform: translate(14%, -9%) rotate(-5deg); } }
+  .glide { --a: glide; --d: 4.5s; } @keyframes glide { from { transform: translate(-5%, -1%) rotate(-1.5deg); } 50% { transform: translate(0, 2%) rotate(1deg); } to { transform: translate(7%, -1%) rotate(-1deg); } }
+  .wave { --a: wave; --d: .9s; } @keyframes wave { from { transform: translate(-1%, 3%) rotate(1.5deg); } to { transform: translate(2%, -5%) rotate(-3deg); } }
+  .swim { --a: swim; --d: 4s; } @keyframes swim { from { transform: translate(-7%, 4%) rotate(2deg); } 50% { transform: translate(1%, -4%) rotate(-2deg); } to { transform: translate(9%, 3%) rotate(1deg); } }
+  .patrol { --a: patrol; --d: 9s; } @keyframes patrol { from { transform: translate(-95%, 12%); } 50% { transform: translate(-30%, -10%) rotate(-2deg); } to { transform: translate(40%, 6%); } }
+  .fish { --a: fish; --d: 2.6s; } @keyframes fish { from { transform: translate(-22%, 8%) rotate(3deg); } 50% { transform: translate(8%, -16%) rotate(-5deg); } to { transform: translate(26%, 6%) rotate(3deg); } }
+  .tug { --a: tug; --d: .55s; } @keyframes tug { from { transform: translateY(-5%) rotate(-7deg); } to { transform: translateY(7%) rotate(8deg); } }
+  .rod { --a: rod; --d: 1.3s; transform-origin: 82% 90%; } @keyframes rod { from { transform: rotate(-.7deg); } to { transform: rotate(1.4deg); } }
+  .walk { --a: walk; --d: .42s; } @keyframes walk { from { transform: translateY(0) rotate(-2.5deg); } to { transform: translateY(-4%) rotate(2.5deg); } }
+  /* subwing: the rope turns around the boat, the guy tilts his wing and goes down and up */
+  .rope, .dive, .flap { --d: 5.5s; animation-delay: 0s; animation-direction: normal; transform-origin: var(--sx) var(--sy); }
+  .rope { --a: rope; } @keyframes rope { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3.96deg); } }
+  .dive { --a: dive; } @keyframes dive { 0%, 100% { transform: rotate(3deg) translate(var(--hx), var(--hy)) rotate(-2deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } 22% { transform: rotate(0.3deg) translate(var(--hx), var(--hy)) rotate(22deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } 50% { transform: rotate(-3.96deg) translate(var(--hx), var(--hy)) rotate(8deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } 72% { transform: rotate(-0.79deg) translate(var(--hx), var(--hy)) rotate(-12deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } }
+  .flap { --a: flap; } @keyframes flap { 0%, 100% { transform: rotate(3deg) translate(var(--hx), var(--hy)) rotate(6deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } 16% { transform: rotate(0.9deg) translate(var(--hx), var(--hy)) rotate(52deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } 50% { transform: rotate(-3.96deg) translate(var(--hx), var(--hy)) rotate(4deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } 66% { transform: rotate(-1.74deg) translate(var(--hx), var(--hy)) rotate(-38deg) translate(calc(-1 * var(--hx)), calc(-1 * var(--hy))); } }
+  .puff { --a: puff; --d: 2.6s; } @keyframes puff { from { transform: translate(-6%, 5%) scale(.86); } 60% { transform: translate(2%, -5%) scale(1.02); } to { transform: translate(6%, -2%) scale(1.12); } }
+  .tree { --a: tree; --d: 3.4s; transform-origin: 50% 100%; } @keyframes tree { from { transform: rotate(-1.1deg); } to { transform: rotate(1.3deg); } }
+  .hang { --a: hang; --d: 2.2s; transform-origin: 30% 0; } @keyframes hang { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  .sway { --a: sway; --d: 1.6s; transform-origin: 50% 95%; } @keyframes sway { from { transform: rotate(-2.5deg); } to { transform: rotate(3deg); } }
+  .balance { --a: balance; --d: 1.1s; transform-origin: 50% 98%; } @keyframes balance { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+  .jump { --a: jump; --d: .5s; animation-timing-function: cubic-bezier(.2, .7, .5, 1); } @keyframes jump { from { transform: translateY(46%) scaleY(.94); } to { transform: translateY(-34%); } }
+  .pull { --a: pull; --d: 1.2s; } @keyframes pull { 0%, 12% { transform: translateY(0); } 88%, 100% { transform: translateY(-13%); } }
+  .skim { --a: skim; --d: 2.2s; } @keyframes skim { from { transform: translate(-34%, -28%); } to { transform: translate(30%, 24%); } }
+  .fly { --a: fly; --d: 1.5s; } @keyframes fly { from { transform: translate(-130%, 30%) rotate(-10deg); } 50% { transform: translate(0, -60%); } to { transform: translate(150%, 10%) rotate(8deg); } }
+  .spin { --a: spin; --d: 2.6s; animation-direction: normal; animation-timing-function: linear; } @keyframes spin { 0% { transform: translate(-70%, 10%) rotate(0); } 50% { transform: translate(70%, -20%) rotate(1turn); } 100% { transform: translate(-70%, 10%) rotate(2turn); } }
+  .bounce { --a: bounce; --d: .6s; animation-timing-function: cubic-bezier(.2, .7, .5, 1); } @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-110%) rotate(60deg); } }
+  .crab { --a: crab; --d: 1.8s; animation-timing-function: steps(9); } @keyframes crab { from { transform: translateX(-35%); } to { transform: translateX(40%); } }
+  .hammock { --a: hammock; --d: 2.4s; transform-origin: 50% 0; } @keyframes hammock { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
+  .shake { --a: shake; --d: .9s; } @keyframes shake { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  .rumble { --a: rumble; --d: .22s; } @keyframes rumble { from { transform: translateY(0) rotate(-.4deg); } to { transform: translateY(-1.4%) rotate(.5deg); } }
+  .gl { --a: gl; --d: .8s; } @keyframes gl { from { opacity: .25; scale: .9; } to { opacity: .75; scale: 1.1; } }
+  /* eat the food, bite by bite, then it comes back */
+  .dish { position: relative; width: 104px; aspect-ratio: 1; flex: none;
+    & img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    &.eat .top { animation: eat 7s steps(1) infinite; animation-delay: var(--w, 0s);
+      mask: radial-gradient(circle at 84% 30%, #0000 var(--b1), #000 calc(var(--b1) + 1%)), radial-gradient(circle at 16% 78%, #0000 var(--b2), #000 calc(var(--b2) + 1%)), radial-gradient(circle at 60% 88%, #0000 var(--b3), #000 calc(var(--b3) + 1%)); mask-composite: intersect; }
+    &:not(.eat) { animation: shake 1.4s ease-in-out infinite alternate; animation-delay: var(--w, 0s); }
+  }
+  .dish.real { object-fit: cover; border: 3px solid var(--ink); border-radius: 18px 13px 20px 12px; animation: none !important; }
+  @keyframes eat { 0%, 25% { --b1: 0%; --b2: 0%; --b3: 0%; } 32% { --b1: 20%; } 42% { --b1: 20%; --b2: 20%; } 52% { --b1: 31%; --b2: 20%; --b3: 20%; } 62% { --b1: 38%; --b2: 34%; --b3: 27%; } 72%, 86% { --b1: 70%; --b2: 60%; --b3: 50%; } 90%, 100% { --b1: 0%; --b2: 0%; --b3: 0%; } }
+  @media (prefers-reduced-motion: reduce) { .sp, .gl, .dish, .dish .top { animation: none !important; } }
+}
+
+@layer dialogs {
+  dialog { padding: 0; border: 0; color: var(--ink); opacity: 0; transition: opacity .25s, translate .3s, display .3s allow-discrete, overlay .3s allow-discrete;
+    &[open] { opacity: 1; translate: 0 0; @starting-style { opacity: 0; translate: 0 40px; } }
+    &::backdrop { background: rgb(10 20 40 / .72); }
+  }
+  html:has(dialog[open]) { overflow: hidden; }
+  .x { flex: none; }
+  .close { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 99px; background: var(--yellow); & svg { width: 22px; height: 22px; } }
+  .sheet { width: 100%; max-width: 620px; max-height: 92dvh; margin: auto auto 0; overflow-y: auto; overscroll-behavior: contain; background: var(--cream); border: 3px solid var(--ink); border-bottom: 0; border-radius: 24px 18px 0 0;
+    & .hd { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--cream); border-bottom: 3px dashed #C9A877; & h2 { font-size: 27px; } }
+    & .bd { padding: 14px 16px calc(28px + env(safe-area-inset-bottom)); }
+  }
+  @media (min-width: 700px) { .sheet { margin: auto; border-bottom: 3px solid var(--ink); border-radius: 24px 18px 26px 17px; } }
+  #menu h3.d { font-size: 30px; margin: 14px 0 6px; }
+  dialog { & .it { display: flex; gap: 14px; align-items: center; padding: 10px 0; & h3 { font-size: 21px; margin-bottom: 4px; } & p { line-height: 1.38; } } }
+
+  #gallery { width: 100%; height: 100dvh; max-width: none; max-height: none; background: none; overflow: clip;
+    &[open] { display: grid; grid-template-rows: auto 1fr auto; }
+    & .hd { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; color: #fff; font-weight: 700; }
+    & .row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+    & .c { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; padding: 0 16px; height: 100%; display: grid; align-content: center; }
+    & .p { max-width: min(560px, 74dvh); width: 100%; max-height: calc(100dvh - 156px - env(safe-area-inset-bottom)); margin: auto; background: var(--cream); border: 4px solid var(--ink); border-radius: 24px 16px 26px 15px; overflow: hidden auto; scrollbar-width: thin; }
+    & ul { margin: 10px 0 0; padding: 0 0 0 20px; } & li { margin-top: 5px; &::marker { color: var(--orange); } }
+    & .food:not(:empty) { margin-top: 14px; border-top: 3px dashed #C9A877; } & .it p { margin-top: 0; } & .dish { width: 84px; }
+    & .link { width: 100%; margin-top: 8px; min-height: 46px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--yellow); font-weight: 700; }
+    & .art { border-bottom: 4px solid var(--ink); }
+    & .moonpic { aspect-ratio: 16/10; background: linear-gradient(#0E1B3A, #24508A); & .moon { position: absolute; left: 50%; top: 9%; width: 36%; translate: -50% 0; filter: drop-shadow(0 0 22px rgb(255 226 122 / .55)); } & i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; } & img { position: absolute; left: 0; bottom: -26%; width: 112%; max-width: none; } }
+    & .moonbox { margin-top: 16px; padding-top: 12px; border-top: 3px dashed #C9A877; & h3 { font-size: 21px; } & p { font-size: 15.5px; } }
+    & .mrow { display: flex; align-items: center; gap: 6px; margin-top: 10px; & > button { flex: none; width: 40px; height: 56px; display: grid; place-items: center; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; & svg { width: 20px; height: 20px; } &:disabled { opacity: .3; } } }
+    & .mdays { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    & .mday { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; text-align: center; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px 11px 15px 10px; & .moon { width: 42px; height: 42px; } & b { font: 400 17px/1.15 "Luckiest Guy", sans-serif; text-transform: uppercase; } & small { font-size: 13px; line-height: 1.3; } }
+    & .mbook { margin-top: 5px; min-height: 40px; max-width: 100%; padding: 0 clamp(6px, 2.4vw, 16px); font-size: 15.5px; border: 2.5px solid var(--ink); border-radius: 11px; background: var(--yellow); font-weight: 700; &:disabled { opacity: .35; } }
+    & .extras { & .code { margin-bottom: 10px; & label { display: block; font-weight: 700; font-size: 15.5px; margin-bottom: 4px; } & div { display: flex; gap: 8px; } & input { flex: 1; min-height: 46px; padding: 8px 12px; font: 700 17px Rubik, sans-serif; text-transform: uppercase; background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; appearance: none; } & button { min-height: 46px; padding: 0 16px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--yellow); font-weight: 700; } & .cerr { margin-top: 5px; color: #A32014; font-weight: 700; font-size: 15px; &:empty { display: none; } } }
+      & .deal { margin-bottom: 6px; padding: 10px 12px 11px; background: #D9F2BF; border: 2.5px solid var(--ink); border-radius: 14px 11px 15px 10px; & h3 { font-size: 20px; } & p { margin-top: 4px; font-size: 15.5px; } & button { margin-top: 7px; min-height: 40px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 11px; background: #fff; font-weight: 700; } }
+      & .free { background: #8ECB45; } }
+    & .extras { margin-top: 12px; & .ex { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 2px solid #EBDBB4; & > img { width: 92px; height: 54px; flex: none; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 11px; } & > div { flex: 1; } & h3 { font-size: 18px; } & p { margin: 2px 0 0; font-size: 15px; line-height: 1.3; } } & > p { font-size: 15.5px; } }
+    & .big { max-width: 100%; max-height: calc(100dvh - 156px - env(safe-area-inset-bottom)); margin: auto; object-fit: contain; border: 4px solid #fff; border-radius: 10px; background: #fff; }
+    & .slot { position: relative; }
+    & .slot.real { height: min(118cqw, 44dvh); overflow: clip; & > :first-child { height: 100%; object-fit: cover; } }
+    & .photos { position: absolute; inset: 0 0 4px; overflow: clip; background: var(--navy); cursor: pointer; }
+    & .pic { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; &.now { opacity: 1; }
+      & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      &.tall img { object-fit: cover; }
+      & img:first-child { object-fit: cover; filter: blur(18px) brightness(.75); scale: 1.15; } }
+    & .dots { position: absolute; z-index: 1; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; & i { width: 9px; height: 9px; border-radius: 99px; background: #fff; border: 2px solid var(--ink); } & .now { background: var(--yellow); width: 20px; } }
+    & .t { padding: 14px 18px 18px; & h2 { font-size: 29px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; } & p { margin-top: 7px; } }
+    & .ft { display: flex; justify-content: center; gap: 18px; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
+    & .ft button { width: 64px; height: 50px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 16px 12px 18px 11px; background: var(--yellow); & svg { width: 26px; height: 26px; } &:disabled { opacity: .35; } }
+  }
+  #booking { & form { display: grid; gap: 14px; }
+    & label, & legend { font-weight: 700; display: block; margin-bottom: 5px; padding: 0; } & fieldset { border: 0; padding: 0; margin: 0; }
+    & input:not([type=radio]), & textarea { width: 100%; min-height: 50px; padding: 10px 14px; font-size: 17px; background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; appearance: none; }
+    & .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      & label { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; margin: 0; padding: 8px 4px 9px; text-align: center; font-size: 15px; line-height: 1.2; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; cursor: pointer; &:has(:checked) { background: #8EE3EA; box-shadow: -3px 3px 0 var(--navy); } &:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; } }
+      & input { position: absolute; opacity: 0; } & img { width: 54px; height: 54px; } & small { font-weight: 400; font-size: 13px; } }
+    & .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    & .step { display: flex; align-items: center; gap: 6px; & button { width: 48px; height: 50px; flex: none; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--yellow); font-size: 26px; line-height: 1; font-weight: 700; } & input { text-align: center; font-weight: 700; padding-inline: 4px; } }
+    & .hp { position: absolute; left: -9999px; } & .err { color: #A32014; font-weight: 700; } & .btn { width: 100%; } & .wa { background: #1FA855; } & .sm { font-size: 15px; }
+    & .q > div { display: flex; gap: 8px; } & .q label { margin: 0; cursor: pointer; position: relative; } & .q input { position: absolute; opacity: 0; inset: 0; }
+    & .stars span { display: block; font-size: 44px; line-height: 1; color: #D9C7A0; transition: color .15s; } & .stars label:has(:checked) span, & .stars label:has(~ label :checked) span { color: #F2A516; }
+    & .yn span { display: grid; place-items: center; min-width: 92px; min-height: 48px; border: 2.5px solid var(--ink); border-radius: 12px; background: #fff; } & .yn :checked + span { background: #8EE3EA; } & .q :focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+    & .ok .btn { margin-top: 18px; font-size: 18px; } & .btn:disabled { opacity: .6; }
+    & .ok { text-align: center; padding: 20px 6px 10px; & img { width: 120px; margin: 0 auto 10px; } & h3 { font-size: 32px; margin-bottom: 8px; } }
+  }
+}
