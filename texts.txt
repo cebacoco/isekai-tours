@@ -137,12 +137,12 @@ google_stars.en = Your stars here:
 google_stars.es = Tus estrellas aquí:
 google_copied.en = Copied! Now paste it on Google.
 google_copied.es = ¡Copiado! Ahora pégalo en Google.
-; second button: opens the place in the Google Maps app, for guests who are not signed in in the browser
-google_app = https://maps.app.goo.gl/9zwBXun9wGtY5Uec8
-google_app_text.en = Google asks you to sign in? Use the Maps app: open it here, then tap your stars under Reviews.
-google_app_text.es = ¿Google te pide iniciar sesión? Usa la app de Maps: ábrela aquí y toca tus estrellas en Reseñas.
-google_app_button.en = Open in the Maps app
-google_app_button.es = Abrir en la app de Maps
+; second button: Google's review link for the Maps app, for guests who are not signed in in the browser
+google_app = https://www.google.com/maps/place//data=!4m3!3m2!1s0x8fb1c300786a9411:0xfa9a27e1253e9170!12e1
+google_app_text.en = Google asks you to sign in? Use the Maps app instead:
+google_app_text.es = ¿Google te pide iniciar sesión? Usa la app de Maps:
+google_app_button.en = Copy and open the Maps app
+google_app_button.es = Copiar y abrir la app de Maps
 google_button.en = Copy and open Google
 google_button.es = Copiar y abrir Google
 google_open.en = Open Google
