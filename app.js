@@ -415,6 +415,10 @@ function openBooking() {
   if (!window.PREVIEW && !B("script")) getKey().catch(() => { /* tried again when sending */ });
   const first = new Date(); first.setDate(first.getDate() + (+B("notice_days") || 1));
   const field = (k, type, extra = {}) => el("div", {}, el("label", { for: "f-" + k }, B(k)), el(type === "area" ? "textarea" : "input", { id: "f-" + k, type: type === "area" ? undefined : type, rows: type === "area" ? 2 : undefined, ...extra }));
+  // one answer, or up to max. The value is always the English word, for our own email
+  const choices = (k, max) => { const en = (T.booking[k + "_options.en"] || "").split("|"), f = el("fieldset", { class: "q yn" }, el("legend", {}, B(k)), el("div", {}, B(k + "_options").split("|").map((x, i) => el("label", {}, el("input", { type: max ? "checkbox" : "radio", name: "q-" + k, value: en[i], checked: (keep["q-" + k] || []).includes(en[i]) }), el("span", {}, x)))));
+    const limit = () => { const on = [...f.querySelectorAll(":checked")]; keep["q-" + k] = on.map(i => i.value); if (max) f.querySelectorAll("input").forEach(i => { i.disabled = !i.checked && on.length >= max; }); };
+    f.addEventListener("change", limit); limit(); return f; };
   const step = (k, min) => { const i = el("input", { id: "f-" + k, type: "number", inputmode: "numeric", min, max, required: true });
     const b = (s, n) => el("button", { type: "button", "aria-label": B(k) + " " + s, onclick: () => { i.value = Math.max(min, Math.min(max, (+i.value || 0) + n)); i.dispatchEvent(new Event("input", { bubbles: true })); } }, s);
     return el("div", {}, el("label", { for: "f-" + k }, B(k)), el("div", { class: "step" }, b("−", -1), i, b("+", 1))); };
@@ -426,6 +430,9 @@ function openBooking() {
     field("name", "text", { autocomplete: "name", required: true, maxlength: 80 }),
     field("mail", "email", { autocomplete: "email", required: true }),
     field("phone", "tel", { autocomplete: "tel", required: true, maxlength: 30 }),
+    choices("likes", 2), choices("jungle"), choices("pace"),
+    field("allergy", "text", { maxlength: 200 }),
+    field("health", "text", { maxlength: 300 }), el("p", { class: "sm tight" }, B("health_note")),
     field("notes", "area", { maxlength: 600 }),
     el("div", {}, el("label", { for: "f-code" }, tx("code", "label")), el("input", { id: "f-code", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: 30 })),
     sum,
@@ -457,7 +464,8 @@ function openBooking() {
     // for our own email: the code and the price that the guest saw
     const own = v("code") ? v("code").toUpperCase() + (code ? "" : " (not known)") : "";
     const money = P[k] ? usd(pay(k)) + (pay(k) < P[k].full ? ` (normal ${usd(P[k].full)}, ${usd(P[k].full - pay(k))} off)` : "") + (free ? `, ${free} extras free` : "") : "";
-    const rows = Object.entries({ Tour: info.tour, Arrival: `${info.date} (${v("date")})`, Adults: v("adults"), Kids: v("kids"), Name: info.name, Email: v("mail"), WhatsApp: v("phone"), "Discount code": own, Price: money, Notes: v("notes") }).filter(x => x[1]);
+    const pickedOf = k => (keep["q-" + k] || []).join(", ");
+    const rows = Object.entries({ Tour: info.tour, Arrival: `${info.date} (${v("date")})`, Adults: v("adults"), Kids: v("kids"), Name: info.name, Email: v("mail"), WhatsApp: v("phone"), "Discount code": own, Price: money, Priorities: pickedOf("likes"), Jungle: pickedOf("jungle"), Program: pickedOf("pace"), Allergies: v("allergy"), Health: v("health"), Notes: v("notes") }).filter(x => x[1]);
     const subject = `${B("subject")}: ${info.tour}, ${v("date")}, ${info.name}`, text = rows.map(x => x.join(": ")).join("\n");
     if (e.submitter && e.submitter.value === "wa") { open(`https://wa.me/${B("whatsapp").replace(/\D/g, "")}?text=${encodeURIComponent(B("subject") + "\n" + text)}`, "_blank", "noopener"); return; }
     if (window.PREVIEW) { done(B("title"), B("preview"), el("button", { type: "button", class: "btn", onclick: () => openFeedback("preview") }, tx("feedback", "preview_button"))); return; }
@@ -465,8 +473,8 @@ function openBooking() {
     const viaApp = () => mailApp(subject, text);
     const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = B("sending"); err.textContent = "";
     try {
-      if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, price: money, _honey: "" });
-      else await sendMail(subject, rows, v("mail"), calendarLink(rows, t, v("date"), `${shortName(t)}: ${info.name}, ${+v("adults") + +v("kids")} people`));
+      if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: rows.slice(rows.findIndex(x => x[0] === "Price") + 1).map(x => x.join(": ")).join("; "), code: own, price: money, _honey: "" });
+      else await sendMail(subject, rows, v("mail"), calendarLink(rows, t, v("date"), `${shortName(t)}: ${info.name}, ${+v("adults") + +v("kids")} people`)).then(() => guestMail(t, info, v("mail")).catch(() => { /* our own email is the important one */ }));
       done(B("thanks_title"), B("thanks"));
     } catch (x) { err.replaceChildren(B("error"), el("button", { type: "button", class: "btn", onclick: viaApp }, B("app_button"))); btn.disabled = false; btn.textContent = B("send"); }
   });
@@ -489,10 +497,24 @@ function calendarLink(rows, tour, date, title) {
 async function sendMail(subject, rows, replyTo, calendar) {
   const B = k => tx("booking", k), esc = x => String(x).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), me = B("email");
   const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="margin:0 0 12px;color:#16243F">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 10px;border-bottom:1px solid #ddd;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:8px 10px;border-bottom:1px solid #ddd;font-weight:bold;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table>${!calendar ? "" : `<p style="margin:20px 0"><a href="${esc(calendar)}" style="display:inline-block;padding:13px 22px;background:#FF6A33;color:#fff;font-weight:bold;text-decoration:none;border-radius:12px">Add to Google Calendar</a></p>`}</div>`;
-  const body = { api_key: await getKey(), to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n") + (calendar ? "\n\nAdd to Google Calendar:\n" + calendar : ""), html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
+  const body = { to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n") + (calendar ? "\n\nAdd to Google Calendar:\n" + calendar : ""), html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
   if (B("copy_to")) body.cc = [B("copy_to")];
-  const r = await fetch("https://api.smtp2go.com/v3/email/send", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+  await smtp(body);
+}
+async function smtp(body) {
+  const r = await fetch("https://api.smtp2go.com/v3/email/send", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ api_key: await getKey(), ...body }) });
   const a = await r.json(); if (!r.ok || !(a.data && a.data.succeeded > 0)) throw new Error("not sent");
+}
+// what to know and bring, from the blocks [guest.1], [guest.2]... Only the first name of the guest goes in, no free text
+async function guestMail(tour, info, to) {
+  const G = k => tx("guest", k), me = tx("booking", "email"); if (!G("hello")) return;
+  const name = (info.name.match(/^[\p{L}\p{M}'-]+/u) || [""])[0].slice(0, 30), water = tx("guest.7", "water " + tour) || tx("guest.7", "water");
+  const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => ({ name, tour: info.tour, date: info.date, water }[k] ?? m)).replace(/ !/g, "!"), esc = x => String(x).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const part = Object.keys(T).filter(k => /^guest\.\d+$/.test(k) && has(k) && (!tx(k, "only") || parts(tx(k, "only")).includes(tour))).sort((a, b) => a.slice(6) - b.slice(6)).map(k => [tx(k, "title"), fill(tx(k, "text")).split("|").map(x => x.trim())]);
+  const hello = fill(G("hello")).split("|").filter(Boolean), phone = G("phone"), wa = "https://wa.me/" + phone.replace(/\D/g, "");
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;color:#2A1A14;font-size:16px;line-height:1.5">${hello.map((x, i) => `<p style="margin:0 0 12px;${i ? "" : "font-size:20px;font-weight:bold;"}">${esc(x)}</p>`).join("")}${part.map(([h, l]) => `<div style="margin:14px 0;padding:12px 16px 14px;background:#FFF6DC;border:2px solid #2A1A14;border-radius:14px"><div style="font-size:18px;font-weight:bold;margin-bottom:6px;color:#C93A17">${esc(h)}</div>${l.length > 1 ? `<ul style="margin:0;padding-left:20px">${l.map(x => `<li style="margin-bottom:5px">${esc(x)}</li>`).join("")}</ul>` : esc(l[0])}</div>`).join("")}<p style="margin:20px 0"><a href="${wa}" style="display:inline-block;padding:13px 22px;background:#1FA855;color:#fff;font-weight:bold;text-decoration:none;border-radius:12px">${esc(G("phone_button"))}</a><br><span style="font-size:15px">${esc(phone)}</span></p><p>${esc(G("bye"))}<br>${esc(tx("site", "title"))}</p></div>`;
+  const text = [...hello, ...part.map(([h, l]) => "\n" + h.toUpperCase() + "\n" + l.map(x => "- " + x).join("\n")), "\nWhatsApp: " + phone + "\n" + wa, "\n" + G("bye")].join("\n");
+  await smtp({ to: [to], sender: `Cebaco Tours <${me}>`, subject: G("subject"), text_body: text, html_body: html, custom_headers: [{ header: "Reply-To", value: me }] });
 }
 // only if sending failed: the guest sends the request with his own email app
 function mailApp(subject, text) {
