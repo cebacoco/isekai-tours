@@ -466,7 +466,7 @@ function openBooking() {
     const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = B("sending"); err.textContent = "";
     try {
       if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, price: money, _honey: "" });
-      else await sendMail(subject, rows, v("mail"));
+      else await sendMail(subject, rows, v("mail"), calendarLink(rows, t, v("date"), `${shortName(t)}: ${info.name}, ${+v("adults") + +v("kids")} people`));
       done(B("thanks_title"), B("thanks"));
     } catch (x) { err.replaceChildren(B("error"), el("button", { type: "button", class: "btn", onclick: viaApp }, B("app_button"))); btn.disabled = false; btn.textContent = B("send"); }
   });
@@ -481,10 +481,15 @@ async function post(data) {
 // the same mail system as the Cebaco Bay app: straight to SMTP2GO, from and to our own address
 let mailKey;
 const getKey = () => mailKey ||= fetch(tx("booking", "mail_system"), { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(t => { const m = t.match(/SMTP2GO_API_KEY\s*=\s*['"]([^'"]+)/); if (!m) throw new Error("no mail key"); return m[1]; }).catch(e => { mailKey = null; throw e; });
-async function sendMail(subject, rows, replyTo) {
+// one tap puts the trip with all details into Google Calendar, as a whole-day event
+function calendarLink(rows, tour, date, title) {
+  const [y, m, d] = date.split("-").map(Number), day = n => iso(new Date(y, m - 1, d + n)).replace(/-/g, "");
+  return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: title, dates: `${day(0)}/${day(+tx("tour." + tour, "days") || 1)}`, location: "Caña Brava, Isla Cébaco, Panama", details: rows.map(x => x.join(": ")).join("\n") });
+}
+async function sendMail(subject, rows, replyTo, calendar) {
   const B = k => tx("booking", k), esc = x => String(x).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), me = B("email");
-  const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="margin:0 0 12px;color:#16243F">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 10px;border-bottom:1px solid #ddd;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:8px 10px;border-bottom:1px solid #ddd;font-weight:bold;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table></div>`;
-  const body = { api_key: await getKey(), to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n"), html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="margin:0 0 12px;color:#16243F">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 10px;border-bottom:1px solid #ddd;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:8px 10px;border-bottom:1px solid #ddd;font-weight:bold;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table><p style="margin:20px 0"><a href="${esc(calendar)}" style="display:inline-block;padding:13px 22px;background:#FF6A33;color:#fff;font-weight:bold;text-decoration:none;border-radius:12px">Add to Google Calendar</a></p></div>`;
+  const body = { api_key: await getKey(), to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n") + "\n\nAdd to Google Calendar:\n" + calendar, html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
   if (B("copy_to")) body.cc = [B("copy_to")];
   const r = await fetch("https://api.smtp2go.com/v3/email/send", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
   const a = await r.json(); if (!r.ok || !(a.data && a.data.succeeded > 0)) throw new Error("not sent");
