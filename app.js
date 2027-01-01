@@ -543,18 +543,20 @@ function done(title, text, extra, head) {
 
 /* ---------- questions after the trip, opened by the link in the follow-up email ---------- */
 function openFeedback(id, tour = "", day = "") {
-  const d = $("booking"), F = k => tx("feedback", k), num = k => +k.split(".")[1];
+  const d = $("booking"), F = k => tx("feedback", k), num = k => +k.split(".")[1], pilot = id === "pilot";
+  // the form for pilot guests (?feedback=pilot) takes the lines "pilot_title" and "pilot_options" where a question has them
+  const px = (k, name) => (pilot && tx(k, "pilot_" + name)) || tx(k, name), pen = (k, name) => (pilot && T[k]["pilot_" + name + ".en"]) || T[k][name + ".en"] || "";
   const qs = Object.keys(T).filter(k => /^feedback\.\d+$/.test(k) && has(k) && (!tour || !tx(k, "only") || parts(tx(k, "only")).includes(tour))).sort((a, b) => num(a) - num(b));
-  const ask = (q, opts, cls, many) => el("fieldset", { class: "q " + cls }, el("legend", {}, tx(q, "title")), el("div", {}, opts.map(([v, label]) => el("label", {}, el("input", { type: many ? "checkbox" : "radio", name: q, value: v }), el("span", {}, label)))));
+  const ask = (q, opts, cls, many) => el("fieldset", { class: "q " + cls }, el("legend", {}, px(q, "title")), el("div", {}, opts.map(([v, label]) => el("label", {}, el("input", { type: many ? "checkbox" : "radio", name: q, value: v }), el("span", {}, label)))));
   // the answers reach us in English, whatever the guest reads
-  const options = q => { const en = (T[q]["options.en"] || T[q].options || "").split("|"); return tx(q, "options").split("|").map((x, i) => { const [, only, label] = x.trim().match(/^(?:(\w+):\s*)?(.*)$/); return only && tour && only !== tour ? null : [(en[i] || x).trim().replace(/^\w+:\s*/, ""), label]; }).filter(Boolean); };
+  const options = q => { const en = (pen(q, "options") || T[q].options || "").split("|"); return px(q, "options").split("|").map((x, i) => { const [, only, label] = x.trim().match(/^(?:(\w+):\s*)?(.*)$/); return only && tour && only !== tour ? null : [(en[i] || x).trim().replace(/^\w+:\s*/, ""), label]; }).filter(Boolean); };
   const err = el("p", { class: "err", role: "alert" });
   const form = el("form", {}, qs.map(q => { const type = tx(q, "type");
     if (type === "stars") return ask(q, [1, 2, 3, 4, 5].map(n => [n, "★"]), "stars");
     if (type === "yesno") return ask(q, [["yes", F("yes")], ["no", F("no")]], "yn");
     if (type === "choice") return ask(q, options(q), "yn");
     if (type === "pick") { const f = ask(q, options(q), "yn pick3", true), max = +tx(q, "max") || 3; f.addEventListener("change", () => { const on = f.querySelectorAll(":checked").length; f.querySelectorAll("input").forEach(i => { i.disabled = !i.checked && on >= max; }); }); return f; }
-    return el("div", {}, el("label", { for: q }, tx(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }),
+    return el("div", {}, el("label", { for: q }, px(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }),
     err, el("button", { class: "btn", type: "submit" }, F("send")));
   form.addEventListener("submit", async e => {
     e.preventDefault(); const end = () => F("google") ? toGoogle(qs.filter(q => tx(q, "review") === "yes").map(all).filter(Boolean).join("\n\n"), +all("feedback.1")) : done(tx("booking", "thanks_title"), F("thanks"), "", F("title")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
@@ -564,8 +566,8 @@ function openFeedback(id, tour = "", day = "") {
     try {
       if (tx("booking", "script")) await post({ kind: "feedback", id, answers: Object.fromEntries(qs.map(q => [q, all(q)])) });
       else {
-        const trip = (T["tour." + tour] || {})["title.en"] || "", rows = [["Tour", trip], ["Arrival", day], ...qs.map(q => [T[q]["title.en"], tx(q, "type") === "stars" && all(q) ? all(q) + " of 5" : all(q)])].filter(x => x[1]);
-        await sendMail("Feedback: " + [trip, day].filter(Boolean).join(", "), rows, tx("booking", "email"));
+        const trip = (T["tour." + tour] || {})["title.en"] || "", rows = [["Tour", trip], ["Arrival", day], ...qs.map(q => [pen(q, "title"), tx(q, "type") === "stars" && all(q) ? all(q) + " of 5" : all(q)])].filter(x => x[1]);
+        await sendMail((pilot ? "Feedback PILOT: " : "Feedback: ") + [trip, day].filter(Boolean).join(", "), rows, tx("booking", "email"));
       }
       end();
     } catch (x) { err.textContent = tx("feedback", "error"); btn.disabled = false; btn.textContent = F("send"); }

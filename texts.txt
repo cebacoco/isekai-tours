@@ -238,6 +238,7 @@ empty.en = Please answer at least one question.
 empty.es = Por favor responde al menos una pregunta.
 
 ; questions: type = stars, choice (one answer), pick (several, max = how many), yesno or text. Add [feedback.12] and more if you like.
+; pilot_title, pilot_options = used instead in the form for pilot guests, the link with ?feedback=pilot
 ; only = cebaco | coiba : this question is only for these tours
 ; options are in the same order in both languages. "cebaco: Flying dragon" = this option is only for that tour
 [feedback.1]
@@ -255,10 +256,12 @@ title.es = ¿Cómo estuvo la comida?
 [feedback.4]
 type = pick
 max = 3
-title.en = Your favourite water toys? Tap up to 3
-title.es = ¿Tus juguetes de agua favoritos? Toca hasta 3
-options.en = Transparent kayak|SUP|Rotating UFO|cebaco: Flying dragon|Banana|Chaos|Skimboard|Subwing
-options.es = Kayak transparente|SUP|UFO giratorio|cebaco: Dragón volador|Banana|Chaos|Skimboard|Subwing
+title.en = Your favourite water time? Tap up to 3
+title.es = ¿Qué te gustó más en el agua? Toca hasta 3
+pilot_options.en = Bodyboard|SUP|Chaos tow|Kayak|Snorkel
+pilot_options.es = Bodyboard|SUP|Paseo en Chaos|Kayak|Snorkel
+options.en = Snorkel|Transparent kayak|SUP|Rotating UFO|cebaco: Flying dragon|Banana|Chaos|Skimboard|Subwing
+options.es = Snorkel|Kayak transparente|SUP|UFO giratorio|cebaco: Dragón volador|Banana|Chaos|Skimboard|Subwing
 [feedback.5]
 type = choice
 only = cebaco | coiba
@@ -303,18 +306,18 @@ title.en = Was anything different from what you expected? (only we read this)
 title.es = ¿Algo fue diferente de lo que esperabas? (solo lo leemos nosotros)
 [feedback.12]
 type = text
-title.en = What is the one thing we should change, except the sleeping conditions? 😄 (only we read this)
-title.es = ¿Qué es lo único que deberíamos cambiar, aparte de cómo se duerme? 😄 (solo lo leemos nosotros)
+title.en = What is the one thing we should change? (only we read this)
+title.es = ¿Qué es lo único que deberíamos cambiar? (solo lo leemos nosotros)
+pilot_title.en = What is the one thing we should change, except the sleeping conditions? 😄 (only we read this)
+pilot_title.es = ¿Qué es lo único que deberíamos cambiar, aparte de cómo se duerme? 😄 (solo lo leemos nosotros)
 [feedback.13]
 type = stars
 title.en = Was it worth the price?
 title.es = ¿Valió la pena el precio?
 [feedback.14]
-type = choice
+type = yesno
 title.en = Would you like a photographer for the whole trip? Camera, drone and underwater
 title.es = ¿Te gustaría un fotógrafo durante todo el viaje? Cámara, dron y bajo el agua
-options.en = Yes|Maybe|No
-options.es = Sí|Tal vez|No
 
 ; the calendar with the best days. The website counts the moon by itself.
 ; A block with "moon = half" (or new, full, new full) shows the calendar at the end of its window.
