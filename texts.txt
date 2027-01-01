@@ -123,37 +123,69 @@ preview_button.es = Ver las preguntas del correo de seguimiento
 yes.en = Yes
 yes.es = Sí
 no = No
+name.en = Your first name (optional)
+name.es = Tu nombre (opcional)
+error.en = That did not work. Please try again.
+error.es = No funcionó. Inténtalo otra vez.
+empty.en = Please answer at least one question.
+empty.es = Por favor responde al menos una pregunta.
 
-; questions: type = stars, yesno or text. Add [feedback.9] and more if you like.
+; questions: type = stars, choice (one answer), pick (several, max = how many), yesno or text. Add [feedback.12] and more if you like.
+; only = cebaco | coiba : this question is only for these tours
+; options are in the same order in both languages. "cebaco: Flying dragon" = this option is only for that tour
 [feedback.1]
 type = stars
-title.en = The whole trip
-title.es = Todo el viaje
+title.en = How was the whole trip?
+title.es = ¿Cómo estuvo todo el viaje?
 [feedback.2]
 type = stars
-title.en = Boat and captain
-title.es = Bote y capitán
+title.en = Did you feel safe with the boat and the captain?
+title.es = ¿Te sentiste seguro con el bote y el capitán?
 [feedback.3]
-type = stars
-title.en = Food
-title.es = Comida
+type = pick
+max = 3
+title.en = Your favourite water toys? Tap up to 3
+title.es = ¿Tus juguetes de agua favoritos? Toca hasta 3
+options.en = Transparent kayak|SUP|Rotating UFO|cebaco: Flying dragon|Banana|Chaos|Skimboard|Subwing
+options.es = Kayak transparente|SUP|UFO giratorio|cebaco: Dragón volador|Banana|Chaos|Skimboard|Subwing
 [feedback.4]
-type = stars
-title.en = Activities and water toys
-title.es = Actividades y juguetes de agua
+type = choice
+only = cebaco | coiba
+title.en = At night: did insects bother you?
+title.es = En la noche: ¿te molestaron los insectos?
+options.en = No|A little|A lot
+options.es = No|Un poco|Mucho
 [feedback.5]
-type = text
-title.en = What did you like most?
-title.es = ¿Qué te gustó más?
+type = choice
+only = cebaco | coiba
+title.en = Was there enough fresh air where you slept?
+title.es = ¿Había suficiente aire fresco donde dormiste?
+options.en = Yes|A little warm|No
+options.es = Sí|Un poco de calor|No
 [feedback.6]
-type = text
-title.en = What can we do better?
-title.es = ¿Qué podemos mejorar?
+type = choice
+only = cebaco | coiba
+title.en = Was the bedding enough?
+title.es = ¿Fue suficiente la ropa de cama?
+options.en = Yes|Almost|No
+options.es = Sí|Casi|No
 [feedback.7]
-type = yesno
-title.en = Would you tell a friend about us?
-title.es = ¿Nos recomendarías a un amigo?
+type = text
+title.en = What was your best moment?
+title.es = ¿Cuál fue tu mejor momento?
 [feedback.8]
+type = text
+title.en = Was anything different from what you expected?
+title.es = ¿Algo fue diferente de lo que esperabas?
+[feedback.9]
+type = text
+title.en = What is the one thing we should change?
+title.es = ¿Qué es lo único que deberíamos cambiar?
+[feedback.10]
+type = stars
+title.en = Was it worth the price?
+title.es = ¿Valió la pena el precio?
+[feedback.11]
 type = yesno
 title.en = May we show your words on our website, with your first name?
 title.es = ¿Podemos mostrar tus palabras en nuestra página, con tu nombre?

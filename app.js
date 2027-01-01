@@ -488,8 +488,8 @@ function calendarLink(rows, tour, date, title) {
 }
 async function sendMail(subject, rows, replyTo, calendar) {
   const B = k => tx("booking", k), esc = x => String(x).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), me = B("email");
-  const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="margin:0 0 12px;color:#16243F">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 10px;border-bottom:1px solid #ddd;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:8px 10px;border-bottom:1px solid #ddd;font-weight:bold;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table><p style="margin:20px 0"><a href="${esc(calendar)}" style="display:inline-block;padding:13px 22px;background:#FF6A33;color:#fff;font-weight:bold;text-decoration:none;border-radius:12px">Add to Google Calendar</a></p></div>`;
-  const body = { api_key: await getKey(), to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n") + "\n\nAdd to Google Calendar:\n" + calendar, html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="margin:0 0 12px;color:#16243F">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 10px;border-bottom:1px solid #ddd;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:8px 10px;border-bottom:1px solid #ddd;font-weight:bold;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table>${!calendar ? "" : `<p style="margin:20px 0"><a href="${esc(calendar)}" style="display:inline-block;padding:13px 22px;background:#FF6A33;color:#fff;font-weight:bold;text-decoration:none;border-radius:12px">Add to Google Calendar</a></p>`}</div>`;
+  const body = { api_key: await getKey(), to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n") + (calendar ? "\n\nAdd to Google Calendar:\n" + calendar : ""), html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
   if (B("copy_to")) body.cc = [B("copy_to")];
   const r = await fetch("https://api.smtp2go.com/v3/email/send", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
   const a = await r.json(); if (!r.ok || !(a.data && a.data.succeeded > 0)) throw new Error("not sent");
@@ -510,19 +510,34 @@ function done(title, text, extra) {
 }
 
 /* ---------- questions after the trip, opened by the link in the follow-up email ---------- */
-function openFeedback(id) {
-  const d = $("booking"), F = k => tx("feedback", k), qs = Object.keys(T).filter(k => /^feedback\.\d+$/.test(k) && has(k)).sort((a, b) => a.split(".")[1] - b.split(".")[1]);
-  const pick = (q, opts, cls) => el("fieldset", { class: "q " + cls }, el("legend", {}, tx(q, "title")), el("div", {}, opts.map(([v, label]) => el("label", {}, el("input", { type: "radio", name: q, value: v }), el("span", {}, label)))));
+function openFeedback(id, tour = "", day = "") {
+  const d = $("booking"), F = k => tx("feedback", k), num = k => +k.split(".")[1];
+  const qs = Object.keys(T).filter(k => /^feedback\.\d+$/.test(k) && has(k) && (!tour || !tx(k, "only") || parts(tx(k, "only")).includes(tour))).sort((a, b) => num(a) - num(b));
+  const ask = (q, opts, cls, many) => el("fieldset", { class: "q " + cls }, el("legend", {}, tx(q, "title")), el("div", {}, opts.map(([v, label]) => el("label", {}, el("input", { type: many ? "checkbox" : "radio", name: q, value: v }), el("span", {}, label)))));
+  // the answers reach us in English, whatever the guest reads
+  const options = q => { const en = (T[q]["options.en"] || T[q].options || "").split("|"); return tx(q, "options").split("|").map((x, i) => { const [, only, label] = x.trim().match(/^(?:(\w+):\s*)?(.*)$/); return only && tour && only !== tour ? null : [(en[i] || x).trim().replace(/^\w+:\s*/, ""), label]; }).filter(Boolean); };
   const err = el("p", { class: "err", role: "alert" });
   const form = el("form", {}, qs.map(q => { const type = tx(q, "type");
-    if (type === "stars") return pick(q, [1, 2, 3, 4, 5].map(n => [n, "★"]), "stars");
-    if (type === "yesno") return pick(q, [["yes", F("yes")], ["no", F("no")]], "yn");
-    return el("div", {}, el("label", { for: q }, tx(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }), err, el("button", { class: "btn", type: "submit" }, F("send")));
-  form.addEventListener("submit", e => {
-    e.preventDefault(); const end = () => done(tx("booking", "thanks_title"), F("thanks"));
-    if (id === "preview" || window.PREVIEW || !tx("booking", "script")) return end();
-    const answers = Object.fromEntries(new FormData(form)), btn = form.querySelector(".btn"); btn.disabled = true;
-    post({ kind: "feedback", id, answers }).then(end, () => { err.textContent = tx("booking", "error"); btn.disabled = false; });
+    if (type === "stars") return ask(q, [1, 2, 3, 4, 5].map(n => [n, "★"]), "stars");
+    if (type === "yesno") return ask(q, [["yes", F("yes")], ["no", F("no")]], "yn");
+    if (type === "choice") return ask(q, options(q), "yn");
+    if (type === "pick") { const f = ask(q, options(q), "yn pick3", true), max = +tx(q, "max") || 3; f.addEventListener("change", () => { const on = f.querySelectorAll(":checked").length; f.querySelectorAll("input").forEach(i => { i.disabled = !i.checked && on >= max; }); }); return f; }
+    return el("div", {}, el("label", { for: q }, tx(q, "title")), el("textarea", { id: q, name: q, rows: 2, maxlength: 1000 })); }),
+    el("div", {}, el("label", { for: "f-who" }, F("name")), el("input", { id: "f-who", name: "who", type: "text", autocomplete: "given-name", maxlength: 60 })),
+    err, el("button", { class: "btn", type: "submit" }, F("send")));
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); const end = () => done(tx("booking", "thanks_title"), F("thanks")), data = new FormData(form), all = k => data.getAll(k).map(x => x.trim()).filter(Boolean).join(", ");
+    if (!qs.some(all)) { err.textContent = F("empty"); return; }
+    if (id === "preview" || window.PREVIEW) return end();
+    const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = tx("booking", "sending"); err.textContent = "";
+    try {
+      if (tx("booking", "script")) await post({ kind: "feedback", id, answers: Object.fromEntries(qs.map(q => [q, all(q)])) });
+      else {
+        const trip = (T["tour." + tour] || {})["title.en"] || "", who = all("who"), rows = [["Tour", trip], ["Arrival", day], ["Name", who], ...qs.map(q => [T[q]["title.en"], tx(q, "type") === "stars" && all(q) ? all(q) + " of 5" : all(q)])].filter(x => x[1]);
+        await sendMail("Feedback: " + [trip, day, who].filter(Boolean).join(", "), rows, tx("booking", "email"));
+      }
+      end();
+    } catch (x) { err.textContent = tx("feedback", "error"); btn.disabled = false; btn.textContent = F("send"); }
   });
   d.replaceChildren(el("div", { class: "hd" }, el("h2", {}, F("title")), closer(d)), el("div", { class: "bd" }, form));
   if (!d.open) d.showModal(); d.scrollTop = 0;
@@ -542,5 +557,5 @@ function openFeedback(id) {
   new ResizeObserver(() => document.documentElement.style.setProperty("--bar", $("bar").offsetHeight + "px")).observe($("bar"));
   const jump = () => TOURS[location.hash.slice(1)] && go(location.hash.slice(1));
   addEventListener("hashchange", jump); jump();
-  if (q.get("feedback")) openFeedback(q.get("feedback"));
+  if (q.get("feedback")) { const day = q.get("day") || ""; openFeedback(q.get("feedback"), TOURS[q.get("tour")] ? q.get("tour") : "", /^\d{4}-\d\d-\d\d$/.test(day) ? day : ""); }
 })();
