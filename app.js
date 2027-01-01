@@ -557,7 +557,8 @@ function toGoogle(words, stars) {
   const steps = F(words ? "google_steps" : "google_steps_empty").split("|").map(x => el("li", {}, x.trim()));
   done(F("google_title"), F("google_text"), el("div", { class: "goog" }, words && el("label", { for: "f-words" }, F("google_words")), words && box,
     el("ol", {}, steps), stars && el("p", { class: "mine" }, F("google_stars") + " ", el("b", {}, "★".repeat(stars) + "☆".repeat(5 - stars))),
-    el("a", { class: "btn", href: F("google"), target: "_blank", rel: "noopener", onclick: copy }, F(words ? "google_button" : "google_open")), ok), F("title"));
+    el("a", { class: "btn", href: F("google"), target: "_blank", rel: "noopener", onclick: copy }, F(words ? "google_button" : "google_open")), ok,
+    F("google_app") && [el("p", { class: "sm" }, F("google_app_text")), el("a", { class: "app", href: F("google_app"), target: "_blank", rel: "noopener", onclick: copy }, F("google_app_button"))]), F("title"));
 }
 
 /* ---------- start ---------- */
