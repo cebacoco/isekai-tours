@@ -220,12 +220,16 @@ google_stars.en = Your stars here:
 google_stars.es = Tus estrellas aquí:
 google_copied.en = Copied! Now paste it on Google.
 google_copied.es = ¡Copiado! Ahora pégalo en Google.
-; second button: Google's review link for the Maps app, for guests who are not signed in in the browser
+; Google's review link for the Maps app. First button on Android phones, second button on iPhones and computers
 google_app = https://www.google.com/maps/place//data=!4m3!3m2!1s0x8fb1c300786a9411:0xfa9a27e1253e9170!12e1
 google_app_text.en = Google asks you to sign in? Use the Maps app instead:
 google_app_text.es = ¿Google te pide iniciar sesión? Usa la app de Maps:
 google_app_button.en = Copy and open the Maps app
 google_app_button.es = Copiar y abrir la app de Maps
+google_app_open.en = Open the Maps app
+google_app_open.es = Abrir la app de Maps
+google_web_text.en = The app does not show the stars? Use the web page instead:
+google_web_text.es = ¿La app no muestra las estrellas? Usa la página web:
 google_button.en = Copy and open Google
 google_button.es = Copiar y abrir Google
 google_open.en = Open Google

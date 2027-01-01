@@ -588,11 +588,14 @@ function toGoogle(words, stars) {
     if (!done && navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => {});
     box.blur(); ok.textContent = F("google_copied");
   };
+  // Android: the Maps app first. iPhone and computer: the web page first
+  const droid = !!F("google_app") && /android/i.test(navigator.userAgent);
+  const go = (cls, app) => el("a", { class: cls, href: F(app ? "google_app" : "google"), target: "_blank", rel: "noopener", onclick: copy }, F((app ? "google_app_" : "google_") + (words ? "button" : "open")));
   const steps = F(words ? "google_steps" : "google_steps_empty").split("|").map(x => el("li", {}, x.trim()));
   done(F("google_title"), F("google_text"), el("div", { class: "goog" }, words && el("label", { for: "f-words" }, F("google_words")), words && box,
     el("ol", {}, steps), stars && el("p", { class: "mine" }, F("google_stars") + " ", el("b", {}, "★".repeat(stars) + "☆".repeat(5 - stars))),
-    el("a", { class: "btn", href: F("google"), target: "_blank", rel: "noopener", onclick: copy }, F(words ? "google_button" : "google_open")), ok,
-    F("google_app") && [el("p", { class: "sm" }, F("google_app_text")), el("a", { class: "app", href: F("google_app"), target: "_blank", rel: "noopener", onclick: copy }, F("google_app_button"))]), F("title"));
+    go("btn", droid), ok,
+    F("google_app") && [el("p", { class: "sm" }, F(droid ? "google_web_text" : "google_app_text")), go("app", !droid)]), F("title"));
 }
 
 /* ---------- start ---------- */
