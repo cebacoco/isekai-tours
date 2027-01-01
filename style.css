@@ -237,6 +237,7 @@
     & .dots { position: absolute; z-index: 1; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; & i { width: 9px; height: 9px; border-radius: 99px; background: #fff; border: 2px solid var(--ink); } & .now { background: var(--yellow); width: 20px; } }
     & .t { padding: 14px 18px 18px; & h2 { font-size: 29px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; } & p { margin-top: 7px; } }
     & .ft { display: flex; justify-content: center; gap: 18px; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); }
+    & .ft button[hidden] { display: none; }
     & .ft button { width: 64px; height: 50px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 16px 12px 18px 11px; background: var(--yellow); & svg { width: 26px; height: 26px; } &:disabled { opacity: .35; } }
   }
   #booking { & form { display: grid; gap: 14px; }
@@ -248,9 +249,7 @@
     & .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     & .step { display: flex; align-items: center; gap: 6px; & button { width: 48px; height: 50px; flex: none; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--yellow); font-size: 26px; line-height: 1; font-weight: 700; } & input { text-align: center; font-weight: 700; padding-inline: 4px; } }
     & #f-code { text-transform: uppercase; font-weight: 700; }
-    & .fun { & legend { font-family: "Luckiest Guy", cursive; font-weight: 400; font-size: 24px; margin-bottom: 0; } & > p { margin: 0 0 7px; font-size: 15.5px; }
-      & label { display: flex; align-items: center; gap: 11px; min-height: 54px; margin: 0 0 6px; padding: 6px 10px; background: #fff; border: 2.5px solid var(--ink); border-radius: 13px; cursor: pointer; font-weight: 400; &:has(:checked) { background: #D9F2BF; } &:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; } }
-      & input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: #2E8B3A; appearance: auto; } & label > span:nth-child(2) { flex: 1; line-height: 1.25; } & small { display: block; font-size: 14px; } & b { font-size: 16.5px; } }
+    & .fun { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; padding: 9px 13px; text-align: left; background: #D9F2BF; border: 2.5px solid var(--ink); border-radius: 14px 11px 15px 10px; & b { display: block; font-size: 17px; } & small { font-size: 15px; } & u { font-weight: 700; white-space: nowrap; } }
     & .err .btn { margin-top: 10px; } & .ok a.btn { display: block; text-decoration: none; margin: 14px 0; } & .ok textarea { width: 100%; font-size: 15px; margin-bottom: 10px; }
     & .sum { padding: 10px 13px 12px; background: #fff; border: 2.5px dashed #C9A877; border-radius: 14px; & p { margin: 0; } & p + p, & details { margin-top: 7px; } & .pr b { font-size: 21px; } & .pr s { font-weight: 400; opacity: .65; } & summary { cursor: pointer; min-height: 30px; } & summary::marker { content: ""; } & details p { margin-top: 5px; font-size: 15.5px; } & .cerr { color: #A32014; font-weight: 700; font-size: 15.5px; } }
     & .hp { position: absolute; left: -9999px; } & .err { color: #A32014; font-weight: 700; } & .btn { width: 100%; } & .wa { background: #1FA855; } & .sm { font-size: 15px; }

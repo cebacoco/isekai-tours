@@ -259,6 +259,8 @@ days = 2
 
 [day.extras]
 photo = extras
+; yes = the extras show your real photos, no = the drawings
+real_photos = no
 sub.en = Want more fun?
 sub.es = ¿Quieres más?
 title.en = Extras
@@ -354,13 +356,11 @@ most.en = Most extras are free
 most.es = Casi todos los extras gratis
 some.en = Some extras are free
 some.es = Algunos extras gratis
-; the extras that guests can tap in the booking form of the one day tour
+which.en = See which
+which.es = Ver cuáles
+; the button in the booking form, only with a code: it opens the extras
 fun.en = More fun for less :)
 fun.es = Más diversión por menos :)
-fun_text.en = Tap what you like (optional)
-fun_text.es = Toca lo que te guste (opcional)
-extras = Extras
-total = Total
 [code.hakuna]
 title.en = Special deals for Hakuna guests
 title.es = Ofertas especiales para huéspedes de Hakuna
@@ -689,7 +689,7 @@ more.en = We fish it with special glowing lures|An exclusive trip, only if you w
 more.es = Pescamos con señuelos brillantes|Un viaje exclusivo, solo si quieres
 moon = new full
 [cebaco.surfing]
-photo = surf
+photo = surf | extra-windsurf | extra-sup
 title.en = Surfing
 title.es = Surf
 text.en = Catch the waves at Playa Grande.

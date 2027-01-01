@@ -360,15 +360,15 @@ function extras(b) {
       code ? el("div", { class: "deal", role: "status" }, el("h3", {}, tx(c, "title")), el("p", {}, tx(c, "text")), el("button", { type: "button", onclick: () => { setCode(""); draw(); } }, `${tx(b, "code_remove")} ${code.toUpperCase()}`))
         : el("form", { class: "code", novalidate: true, onsubmit: apply }, el("label", { for: "code" }, tx(b, "code_label")), el("div", {}, input, el("button", { type: "submit" }, tx(b, "code_button"))), err),
       ...(code ? [] : lines(tx(b, "text"))),
-      ...keys.map(k => { return el("div", { class: "ex" }, el("img", { src: photosOf(k)[0] || `img/extra-${k.slice(6)}.webp`, alt: "", loading: "lazy" }), el("div", {}, el("h3", {}, word(k, "title")), el("p", {}, word(k, "text"))), P[k] && el("span", { class: pay(k) ? "tag" : "tag free" }, price(k))); }),
+      ...keys.map(k => { return el("div", { class: "ex" }, el("img", { src: (tx(b, "real_photos") === "yes" && photosOf(k)[0]) || `img/extra-${k.slice(6)}.webp`, alt: "", loading: "lazy" }), el("div", {}, el("h3", {}, word(k, "title")), el("p", {}, word(k, "text"))), P[k] && el("span", { class: pay(k) ? "tag" : "tag free" }, price(k))); }),
       ...lines((c && tx(c, "after")) || tx(b, "after")));
   };
   draw(); return box;
 }
-function openGallery(tour, block) {
+function openGallery(tour, block, only) {   // only = this card alone, without arrows
   const o = TOURS[tour], list = [];
   o.scenes.forEach(([name]) => SCENES[name].spots.forEach(s => {
-    const b = tour + "." + s[0]; if (!has(b) || list.some(x => x[0] === b)) return;   // two fruit trees, one card
+    const b = tour + "." + s[0]; if (!has(b) || (only && b !== block) || list.some(x => x[0] === b)) return;   // two fruit trees, one card
     list.push([b, s[0], () => s[0] === "moon" ? moonPic() : s[0] === "extras" ? el("div", { class: "art" }, el("img", { src: "img/extra-6.webp", alt: "", style: "width:100%" })) : art(name, around(name, s, 4 / 3))]);
   }));
   const start = Math.max(0, list.findIndex(([b]) => b === block));
@@ -390,6 +390,7 @@ function openRow(cards, start) {
   const to = (i, how = calm.matches ? "instant" : "smooth") => { i = Math.max(0, Math.min(cards.length - 1, i)); cards[i].fill(); row.scrollTo({ left: i * row.clientWidth, behavior: how }); };
   row.addEventListener("scroll", () => { const i = Math.round(row.scrollLeft / row.clientWidth); if (i !== at) { at = i; show(); } }, { passive: true });
   row.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); to(at + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); to(at - 1); } });
+  back.hidden = next.hidden = cards.length === 1; if (cards.length === 1) count.style.visibility = "hidden";
   g.replaceChildren(el("div", { class: "hd" }, count, closer(g)), row, el("div", { class: "ft" }, back, next));
   g.onclick = e => { if (e.target.classList.contains("c") || e.target === row) g.close(); };
   g.onclose = () => g.open || cards.forEach(c => c.play && c.play(false));
@@ -408,7 +409,6 @@ function openMenu(tour = current) {
 
 /* ---------- booking ---------- */
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const wants = new Set();   // extras that the guest picked
 const keep = { adults: "2", kids: "0" };   // what the guest typed, if the form is closed and opened again
 function openBooking() {
   const d = $("booking"), B = k => tx("booking", k), max = +B("max_people") || 10;
@@ -418,7 +418,7 @@ function openBooking() {
   const step = (k, min) => { const i = el("input", { id: "f-" + k, type: "number", inputmode: "numeric", min, max, required: true });
     const b = (s, n) => el("button", { type: "button", "aria-label": B(k) + " " + s, onclick: () => { i.value = Math.max(min, Math.min(max, (+i.value || 0) + n)); i.dispatchEvent(new Event("input", { bubbles: true })); } }, s);
     return el("div", {}, el("label", { for: "f-" + k }, B(k)), el("div", { class: "step" }, b("−", -1), i, b("+", 1))); };
-  const err = el("p", { class: "err", role: "alert" }), out = el("div", { hidden: true }), sum = el("div", { class: "sum", role: "status" }), fun = el("fieldset", { class: "fun" });
+  const err = el("p", { class: "err", role: "alert" }), out = el("div", { hidden: true }), sum = el("div", { class: "sum", role: "status" });
   const form = el("form", {},
     el("fieldset", {}, el("legend", {}, B("tour")), el("div", { class: "pick" }, Object.keys(TOURS).map(t => el("label", {}, el("input", { type: "radio", name: "pick", form: "not-sent", value: t, checked: t === current }), el("img", { src: `img/food-${TOURS[t].icon}.webp`, alt: "" }), shortName(t), el("small", {}, tx("tour." + t, "length")))))),
     field("date", "date", { min: iso(first), required: true }),
@@ -428,46 +428,36 @@ function openBooking() {
     field("phone", "tel", { autocomplete: "tel", required: true, maxlength: 30 }),
     field("notes", "area", { maxlength: 600 }),
     el("div", {}, el("label", { for: "f-code" }, tx("code", "label")), el("input", { id: "f-code", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", maxlength: 30 })),
-    fun, sum,
+    sum,
     el("input", { class: "hp", name: "_honey", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" }),
     out, err, el("button", { class: "btn", type: "submit", value: "mail" }, B("send")),
     B("whatsapp") && el("button", { class: "btn wa", type: "submit", value: "wa" }, B("whatsapp_button")),
     el("p", { class: "sm" }, B("note")));
   form.querySelectorAll("[id^=f-]").forEach(i => { const k = i.id.slice(2); if (keep[k]) i.value = keep[k]; i.addEventListener("input", () => { keep[k] = i.value; err.textContent = ""; }); });
   const picked = () => form.querySelector("[name=pick]:checked").value, typed = form.querySelector("#f-code");
-  // what the guest pays: the tour and, on the one day tour, the picked extras
-  const bill = () => { const t = picked(), k = "tour." + t, list = t === "day" ? extraKeys().filter(x => P[x] && wants.has(x)) : [], more = list.reduce((a, x) => a + pay(x), 0); return { t, k, list, more, all: (pay(k) || 0) + more }; };
   const total = late => {
-    const { t, k, list, more, all } = bill(), off = P[k] ? P[k].full - pay(k) : 0, strange = typed.value.trim() && !code && late;
+    const t = picked(), k = "tour." + t, off = P[k] ? P[k].full - pay(k) : 0, strange = typed.value.trim() && !code && late;
     sum.hidden = !P[k] && !strange;
     sum.replaceChildren(...[P[k] && el("p", { class: "pr" }, tx("code", "price") + ": ", el("b", {}, price(k)), " " + tx("code", "per")),
-      P[k] && list.length > 0 && el("p", {}, `${tx("code", "extras")}: ${more ? usd(more) : tx("code", "free")}`),
-      P[k] && more > 0 && el("p", { class: "pr" }, tx("code", "total") + ": ", el("b", {}, usd(all))),
       off > 0 && el("p", {}, el("span", { class: "tag free" }, tx("code", "off").replace("{off}", usd(off)).replace("{code}", code.toUpperCase()))),
-      t === "day" && code && freeExtras().length > 0 && el("p", {}, el("span", { class: "tag free" }, freeText())),
+      t === "day" && code && freeExtras().length > 0 && el("button", { type: "button", class: "fun", onclick: () => { openGallery("day", "day.extras", true); $("gallery").addEventListener("close", () => { typed.value = keep.code || ""; total(true); }, { once: true }); } },
+        el("span", {}, el("b", {}, tx("code", "fun")), el("small", {}, freeText())), el("u", {}, tx("code", "which"))),
       strange && el("p", { class: "cerr" }, tx("code", "unknown"))].filter(Boolean));
   };
-  const drawFun = () => {
-    const keys = extraKeys().filter(k => P[k]); fun.hidden = picked() !== "day" || !keys.length;
-    fun.replaceChildren(el("legend", {}, tx("code", "fun")), el("p", {}, tx("code", "fun_text")), ...keys.map(k => el("label", {},
-      el("input", { type: "checkbox", value: k, checked: wants.has(k), onchange: e => { wants[e.target.checked ? "add" : "delete"](k); total(true); } }),
-      el("span", {}, el("b", {}, word(k, "title")), el("small", {}, word(k, "text"))), el("span", { class: pay(k) ? "tag" : "tag free" }, pay(k) < P[k].full && !pay(k) ? [el("s", {}, usd(P[k].full)), " "] : "", price(k)))));
-  };
   let wait;   // "we do not know this code" comes after a short pause, so nothing moves while you tap Send
-  typed.addEventListener("input", () => { const raw = typed.value, v = raw.trim().toLowerCase(), was = code; setCode(knows(v) ? v : ""); keep.code = raw; if (was !== code) drawFun(); total(false); clearTimeout(wait); if (!code) wait = setTimeout(() => total(true), 700); });
-  form.querySelectorAll("[name=pick]").forEach(i => i.addEventListener("change", () => { drawFun(); total(true); }));
-  drawFun(); total(true);
+  typed.addEventListener("input", () => { const raw = typed.value, v = raw.trim().toLowerCase(); setCode(knows(v) ? v : ""); keep.code = raw; total(false); clearTimeout(wait); if (!code) wait = setTimeout(() => total(true), 700); });
+  form.querySelectorAll("[name=pick]").forEach(i => i.addEventListener("change", () => total(true)));
+  total(true);
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const v = k => form.querySelector("#f-" + k).value.trim(), { t, k, list, more, all } = bill();
+    const v = k => form.querySelector("#f-" + k).value.trim(), t = picked(), k = "tour." + t, free = t === "day" && code ? freeExtras().length : 0;
     if (+v("adults") + +v("kids") > max) { err.textContent = B("too_many").replace("{max}", max); return; }
     const [Y, M, D] = v("date").split("-").map(Number);
     const info = { tour: tx("tour." + t, "title"), date: new Date(Y, M - 1, D).toLocaleDateString(lang === "es" ? "es-PA" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }), name: v("name") };
-    // for our own email: the code, the extras and the price that the guest saw
+    // for our own email: the code and the price that the guest saw
     const own = v("code") ? v("code").toUpperCase() + (code ? "" : " (not known)") : "";
-    const picks = list.map(x => `${tx(x, "title")} ${pay(x) ? usd(pay(x)) : "FREE"}`).join(", ");
-    const money = P[k] ? usd(pay(k)) + (pay(k) < P[k].full ? ` (normal ${usd(P[k].full)}, ${usd(P[k].full - pay(k))} off)` : "") + (more ? ` + extras ${usd(more)} = ${usd(all)}` : "") : "";
-    const rows = Object.entries({ Tour: info.tour, Arrival: `${info.date} (${v("date")})`, Adults: v("adults"), Kids: v("kids"), Name: info.name, Email: v("mail"), WhatsApp: v("phone"), "Discount code": own, Extras: picks, Price: money, Notes: v("notes") }).filter(x => x[1]);
+    const money = P[k] ? usd(pay(k)) + (pay(k) < P[k].full ? ` (normal ${usd(P[k].full)}, ${usd(P[k].full - pay(k))} off)` : "") + (free ? `, ${free} extras free` : "") : "";
+    const rows = Object.entries({ Tour: info.tour, Arrival: `${info.date} (${v("date")})`, Adults: v("adults"), Kids: v("kids"), Name: info.name, Email: v("mail"), WhatsApp: v("phone"), "Discount code": own, Price: money, Notes: v("notes") }).filter(x => x[1]);
     const subject = `${B("subject")}: ${info.tour}, ${v("date")}, ${info.name}`, text = rows.map(x => x.join(": ")).join("\n");
     if (e.submitter && e.submitter.value === "wa") { open(`https://wa.me/${B("whatsapp").replace(/\D/g, "")}?text=${encodeURIComponent(B("subject") + "\n" + text)}`, "_blank", "noopener"); return; }
     if (window.PREVIEW) { done(B("title"), B("preview"), el("button", { type: "button", class: "btn", onclick: () => openFeedback("preview") }, tx("feedback", "preview_button"))); return; }
@@ -475,7 +465,7 @@ function openBooking() {
     const viaApp = () => mailApp(subject, text);
     const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = B("sending"); err.textContent = "";
     try {
-      if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, extras: picks, price: money, _honey: "" });
+      if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, price: money, _honey: "" });
       else await sendMail(subject, rows, v("mail"));
       done(B("thanks_title"), B("thanks"));
     } catch (x) { err.replaceChildren(B("error"), el("button", { type: "button", class: "btn", onclick: viaApp }, B("app_button"))); btn.disabled = false; btn.textContent = B("send"); }

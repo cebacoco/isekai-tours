@@ -7,7 +7,7 @@ const TEXTS = WEBSITE + "texts.txt";                        // or your raw GitHu
 const ZONE = "America/Panama";
 const MAX_PER_DAY = 30;                                     // stops spam from using up your emails
 
-const B_HEAD = ["Created", "Id", "Tour", "Arrival", "Last day", "Adults", "Kids", "Name", "Email", "WhatsApp", "Notes", "Language", "Follow-up", "Sent", "Code", "Price", "Extras"];
+const B_HEAD = ["Created", "Id", "Tour", "Arrival", "Last day", "Adults", "Kids", "Name", "Email", "WhatsApp", "Notes", "Language", "Follow-up", "Sent", "Code", "Price"];
 const F_HEAD = ["Created", "Id", "Tour", "Arrival", "Name"];
 
 /** Run this one time. It makes the sheets and the daily timer. */
@@ -40,9 +40,9 @@ function booking(d) {
   if (rows.filter(r => r[0].slice(0, 10) === today()).length >= MAX_PER_DAY) throw new Error("too many today");
   const id = Utilities.getUuid(), last = addDays(d.date, (+t(tour, "days") || 1) - 1);
   const clean = (x, n) => String(x || "").replace(/[\r\n]+/g, " ").trim().slice(0, n);
-  const b = { id, tour: t(tour, "title"), date: d.date, last, adults, kids, name: clean(d.name, 80).replace(/[^\p{L}\p{M} .'-]/gu, "") || "Guest", email: clean(d.email, 120), phone: clean(d.phone, 30), notes: clean(d.notes, 600), code: clean(d.code, 45), price: clean(d.price, 120), extras: clean(d.extras, 400), lang };
-  add(s, [now(), b.id, b.tour, b.date, b.last, b.adults, b.kids, b.name, b.email, b.phone, b.notes, b.lang, "yes", "", b.code, b.price, b.extras]);
-  const list = [["Tour", b.tour], ["Arrival", b.date], ["Last day", b.last], ["Adults", b.adults], ["Kids", b.kids], ["Name", b.name], ["Email", b.email], ["WhatsApp", b.phone], ["Discount code", b.code || "-"], ["Extras", b.extras || "-"], ["Price on the website", b.price || "-"], ["Notes", b.notes]].map(x => x.join(": ")).join("\n");
+  const b = { id, tour: t(tour, "title"), date: d.date, last, adults, kids, name: clean(d.name, 80).replace(/[^\p{L}\p{M} .'-]/gu, "") || "Guest", email: clean(d.email, 120), phone: clean(d.phone, 30), notes: clean(d.notes, 600), code: clean(d.code, 45), price: clean(d.price, 120), lang };
+  add(s, [now(), b.id, b.tour, b.date, b.last, b.adults, b.kids, b.name, b.email, b.phone, b.notes, b.lang, "yes", "", b.code, b.price]);
+  const list = [["Tour", b.tour], ["Arrival", b.date], ["Last day", b.last], ["Adults", b.adults], ["Kids", b.kids], ["Name", b.name], ["Email", b.email], ["WhatsApp", b.phone], ["Discount code", b.code || "-"], ["Price on the website", b.price || "-"], ["Notes", b.notes]].map(x => x.join(": ")).join("\n");
   const own = { to: t("booking", "email"), replyTo: b.email, subject: `${t("booking", "subject")}: ${b.tour}, ${b.date}, ${b.name}`, body: list };
   if (t("booking", "copy_to")) own.cc = t("booking", "copy_to");
   MailApp.sendEmail(own);
