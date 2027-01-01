@@ -307,8 +307,8 @@ type = text
 review = yes
 title.en = Your review, in your own words
 title.es = Tu reseña, con tus propias palabras
-hint.en = One short sentence is enough
-hint.es = Una frase corta basta
+hint.en = One short sentence is enough, but longer is appreciated as well :)
+hint.es = Una frase corta basta, pero si es más larga, también la agradecemos :)
 [feedback.11]
 type = text
 title.en = Was anything different from what you expected? (only we read this)
