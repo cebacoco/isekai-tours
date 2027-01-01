@@ -147,7 +147,8 @@ async function loadPhotos() {
   } catch (e) { /* no internet: use the last list, or the drawings */ }
   if (files) PHOTOS = sortPhotos(files, f => `https://raw.githubusercontent.com/${repo}/${branch}/${f.split("/").map(encodeURIComponent).join("/")}`);
 }
-const photosOf = block => parts(tx(block, "photo")).flatMap(p => PHOTOS[p] || []);
+// "first = tow-5" in texts.txt puts that photo in front
+const photosOf = block => { const f = tx(block, "first").toLowerCase(), is = u => !!f && u.split("/").pop().toLowerCase().startsWith(f + "."); return parts(tx(block, "photo")).flatMap(p => PHOTOS[p] || []).sort((a, b) => is(b) - is(a)); };
 // photos change by themselves, a tap shows the next one. The drawing stays until the first photo is there.
 function slides(box, block) {
   const urls = photosOf(block); if (!urls.length) return null;
@@ -411,6 +412,7 @@ const wants = new Set();   // extras that the guest picked
 const keep = { adults: "2", kids: "0" };   // what the guest typed, if the form is closed and opened again
 function openBooking() {
   const d = $("booking"), B = k => tx("booking", k), max = +B("max_people") || 10;
+  if (!window.PREVIEW && !B("script")) getKey().catch(() => { /* tried again when sending */ });
   const first = new Date(); first.setDate(first.getDate() + (+B("notice_days") || 1));
   const field = (k, type, extra = {}) => el("div", {}, el("label", { for: "f-" + k }, B(k)), el(type === "area" ? "textarea" : "input", { id: "f-" + k, type: type === "area" ? undefined : type, rows: type === "area" ? 2 : undefined, ...extra }));
   const step = (k, min) => { const i = el("input", { id: "f-" + k, type: "number", inputmode: "numeric", min, max, required: true });
@@ -471,11 +473,10 @@ function openBooking() {
     if (window.PREVIEW) { done(B("title"), B("preview"), el("button", { type: "button", class: "btn", onclick: () => openFeedback("preview") }, tx("feedback", "preview_button"))); return; }
     if (form.elements._honey.value) { done(B("thanks_title"), B("thanks")); return; }
     const viaApp = () => mailApp(subject, text);
-    if (!B("script") && !B("web3forms")) return viaApp();
     const btn = form.querySelector(".btn"); btn.disabled = true; btn.textContent = B("sending"); err.textContent = "";
     try {
       if (B("script")) await post({ kind: "booking", lang, tour: t, date: v("date"), adults: +v("adults"), kids: +v("kids"), name: v("name"), email: v("mail"), phone: v("phone"), notes: v("notes"), code: own, extras: picks, price: money, _honey: "" });
-      else await web3({ subject, from_name: tx("site", "title"), replyto: v("mail"), ...Object.fromEntries(rows) });
+      else await sendMail(subject, rows, v("mail"));
       done(B("thanks_title"), B("thanks"));
     } catch (x) { err.replaceChildren(B("error"), el("button", { type: "button", class: "btn", onclick: viaApp }, B("app_button"))); btn.disabled = false; btn.textContent = B("send"); }
   });
@@ -487,11 +488,18 @@ async function post(data) {
   const r = await fetch(tx("booking", "script"), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
   const a = await r.json(); if (!a.ok) throw new Error(a.error || "not sent");
 }
-async function web3(data) {
-  const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: tx("booking", "web3forms"), ...data }) });
-  const a = await r.json(); if (!r.ok || !a.success) throw new Error(a.message || "not sent");
+// the same mail system as the Cebaco Bay app: straight to SMTP2GO, from and to our own address
+let mailKey;
+const getKey = () => mailKey ||= fetch(tx("booking", "mail_system"), { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(t => { const m = t.match(/SMTP2GO_API_KEY\s*=\s*['"]([^'"]+)/); if (!m) throw new Error("no mail key"); return m[1]; }).catch(e => { mailKey = null; throw e; });
+async function sendMail(subject, rows, replyTo) {
+  const B = k => tx("booking", k), esc = x => String(x).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), me = B("email");
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="margin:0 0 12px;color:#16243F">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 10px;border-bottom:1px solid #ddd;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:8px 10px;border-bottom:1px solid #ddd;font-weight:bold;white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table></div>`;
+  const body = { api_key: await getKey(), to: [`Cebaco Bay <${me}>`], sender: `Cebaco Tours <${me}>`, subject, text_body: rows.map(x => x.join(": ")).join("\n"), html_body: html, custom_headers: [{ header: "Reply-To", value: replyTo }] };
+  if (B("copy_to")) body.cc = [B("copy_to")];
+  const r = await fetch("https://api.smtp2go.com/v3/email/send", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+  const a = await r.json(); if (!r.ok || !(a.data && a.data.succeeded > 0)) throw new Error("not sent");
 }
-// no service, or it is down: the guest sends the request with his own email app
+// only if sending failed: the guest sends the request with his own email app
 function mailApp(subject, text) {
   const B = k => tx("booking", k), to = B("email"), cc = B("copy_to");
   const link = `mailto:${to}?${cc ? "cc=" + encodeURIComponent(cc) + "&" : ""}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;

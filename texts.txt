@@ -9,6 +9,7 @@
 ;          GitHub photo folder: photo = hammocks shows hammocks-1.jpeg,
 ;          hammocks-2.jpeg ... No photos there = the drawing is shown.
 ;          Two names: photo = towing | tow
+;          first = tow-5 shows that photo first
 ;  more = extra lines in the window that opens, | between the lines
 ; ============================================================
 
@@ -35,10 +36,10 @@ email = cebacoco@isekaisland.com
 copy_to =
 ; optional: number with country code, like 50761234567. Shows a WhatsApp button.
 whatsapp =
-; your free access key from web3forms.com: bookings arrive in your email. The key may be public.
-web3forms =
+; the Cebaco Bay mail system (SMTP2GO): the website reads the key from this file of yours, so the key is only in one place
+mail_system = https://raw.githubusercontent.com/cebacoco/mireserva2/main/app/lib/emailService.ts
 ; link of your Google script (see README). With it, the guest gets an email and the follow-up works by itself.
-; both empty = the guest's own email app opens with the request, ready to send
+; empty = the mail system above is used
 script =
 ; how many days before must people book
 notice_days = 2
@@ -483,6 +484,7 @@ more.es = Kayaks de una persona|Por favor, devuélvelos a su lugar después de u
 
 [day.towing]
 photo = towing | tow
+first = tow-5
 title.en = Water towing
 title.es = Remolque
 text.en = Hold on tight!
@@ -626,6 +628,7 @@ more.en = About 3 pm: nice cream|About 4 pm: popcorn|Just a rough plan, we live 
 more.es = Como a las 3 pm: nice cream|Como a las 4 pm: millo (palomitas)|Solo es una idea, aquí vivimos con hora de isla
 [cebaco.towing]
 photo = towing | tow
+first = tow-5
 title.en = Water tow
 title.es = Remolque
 text.en = Hold on tight on the banana behind our boat.
@@ -695,6 +698,7 @@ more.en = In the morning of day two
 more.es = En la mañana del día dos
 [cebaco.dragon]
 photo = dragon | tow
+first = tow-1
 title.en = Riding a dragon
 title.es = Montar un dragón
 time.en = highlight
@@ -795,6 +799,7 @@ text.en = At Caña Brava.
 text.es = En Caña Brava.
 [coiba.fun]
 photo = waterfun | tow
+first = tow-5
 title.en = Water fun
 title.es = Diversión en el agua
 text.en = Towed water toy, subwing and maybe wakeboard. Trampoline, or just chill.
