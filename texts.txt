@@ -211,8 +211,6 @@ length.en = 1 day
 length.es = 1 día
 ; how many days the tour has (used for the follow-up email)
 days = 1
-; write a price here if you want to show it, for example: from $310
-price =
 
 [tour.cebaco]
 badge = 2
@@ -226,7 +224,6 @@ text.en = Two days on Cébaco: two snorkel spots, night fire, surf at Playa Gran
 text.es = Dos días en Cébaco: dos lugares de snorkel, fogata, surf en Playa Grande y el dragón.
 length.en = 2 days, 1 night
 length.es = 2 días, 1 noche
-price =
 ; how many days the tour has (used for the follow-up email)
 days = 2
 
@@ -240,7 +237,6 @@ text.en = First day on Cébaco, second day to Coiba: jungle, islands, turtles an
 text.es = Primer día en Cébaco, segundo día a Coiba: selva, islas, tortugas y tiburones.
 length.en = 2 days, 1 night
 length.es = 2 días, 1 noche
-price =
 days = 2
 
 ; ======================= CÉBACO DAY =======================
@@ -263,8 +259,10 @@ code_remove.en = Remove
 code_remove.es = Quitar
 code_wrong.en = We do not know this code. Please check the spelling.
 code_wrong.es = No conocemos este código. Revisa cómo está escrito.
-; Discount codes: [code.hakuna] = the code is hakuna (small letters here, guests can write it as they like).
-; [code.hakuna.1] changes [extra.1] when the code is used. What you leave out stays the same.
+; All prices and discount codes are in PRICES.md. Here are only the words.
+; [code.hakuna] = the words for the code HAKUNA. Other codes use [code].
+; [code.hakuna.1] changes the words of [extra.1] while that extra is free with the code.
+[extra.1] when the code is used. What you leave out stays the same.
 ; Everybody can read this file on GitHub, so a code is a friendly deal and not a secret.
 [extra.1]
 photo = extra-towing
@@ -272,62 +270,76 @@ title.en = Extra water towing
 title.es = Remolque extra
 text.en = 1 more round
 text.es = 1 vuelta más
-price = $10
 [extra.2]
 photo = extra-subwing
 title = Subwing
 text.en = 1 round, glide over the reef
 text.es = 1 vuelta, vuela sobre el arrecife
-price = $10
 [extra.3]
 photo = extra-kayak
 title.en = Double kayak
 title.es = Kayak doble
 text.en = 1 hour, for two
 text.es = 1 hora, para dos
-price = $20
 [extra.4]
 photo = extra-clear-kayak
 title.en = Transparent kayak
 title.es = Kayak transparente
 text.en = 1 hour
 text.es = 1 hora
-price = $30
 [extra.5]
 photo = extra-sup
 title.en = SUP board
 title.es = Tabla de SUP
 text.en = 1 hour
 text.es = 1 hora
-price = $15
 [extra.6]
 photo = extra-windsurf
 title = Windsurf
 text.en = 3 hours, experienced riders only
 text.es = 3 horas, solo con experiencia
-price = $60
 [extra.7]
 photo = extra-rock-fishing
 title.en = Rock fishing
 title.es = Pesca en las rocas
 text.en = 1 hour, with rod and lure
 text.es = 1 hora, con caña y señuelo
-price = $10
 [extra.8]
 photo = extra-boat-fishing
 title.en = Boat fishing
 title.es = Pesca en bote
 text.en = 2 hours, rods included
 text.es = 2 horas, cañas incluidas
-price = $100
 [extra.9]
 photo = extra-4x4
 title.en = 4x4 jungle adventure
 title.es = Aventura 4x4 en la selva
 text.en = 1 hour, up to 3 people. 2 viewpoints, coconut chips and water, fruit if we find any
 text.es = 1 hora, hasta 3 personas. 2 miradores, chips de coco, pipa, y fruta si encontramos
-price = $60
 
+[code]
+label.en = Discount code (optional)
+label.es = Código de descuento (opcional)
+title.en = Your code works
+title.es = Tu código funciona
+text.en = Code applied. We also add it to your booking request.
+text.es = Código aplicado. También lo agregamos a tu solicitud de reserva.
+unknown.en = We do not know this code, but we send it with your request.
+unknown.es = No conocemos este código, pero lo enviamos con tu solicitud.
+price.en = Price
+price.es = Precio
+per.en = per group
+per.es = por grupo
+free.en = FREE
+free.es = GRATIS
+off.en = {off} off with {code}
+off.es = {off} menos con {code}
+most.en = Most extras are free
+most.es = Casi todos los extras gratis
+some.en = Some extras are free
+some.es = Algunos extras gratis
+which.en = See which
+which.es = Ver cuáles
 [code.hakuna]
 title.en = Special deals for Hakuna guests
 title.es = Ofertas especiales para huéspedes de Hakuna
@@ -340,29 +352,15 @@ title.en = Water towing
 title.es = Remolque
 text.en = 2 rounds per person
 text.es = 2 vueltas por persona
-price.en = FREE
-price.es = GRATIS
 [code.hakuna.2]
 text.en = As one of your 2 rounds
 text.es = Como una de tus 2 vueltas
-price.en = FREE
-price.es = GRATIS
-[code.hakuna.3]
-price.en = FREE
-price.es = GRATIS
-[code.hakuna.4]
-price.en = FREE
-price.es = GRATIS
 [code.hakuna.5]
 text.en = Included for you
 text.es = Incluida para ti
-price.en = FREE
-price.es = GRATIS
 [code.hakuna.7]
 text.en = With rod and lure
 text.es = Con caña y señuelo
-price.en = FREE
-price.es = GRATIS
 
 [day.slackline]
 photo = slackline
@@ -666,7 +664,6 @@ text.en = Our famous rock is full of life after dark.
 text.es = Nuestra roca famosa está llena de vida de noche.
 more.en = We fish it with special glowing lures|An exclusive trip, only if you want it
 more.es = Pescamos con señuelos brillantes|Un viaje exclusivo, solo si quieres
-price = +$100
 moon = new full
 [cebaco.surfing]
 photo = surf
