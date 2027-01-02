@@ -247,13 +247,14 @@ const moonPic = () => el("div", { class: "art moonpic" }, Array.from({ length: 1
 function moonDays(tour, kind, b) {
   const head = tx(b, "moon_title") || tx("moon", kind), note = tx(b, "moon_note") || tx("moon", "note " + kind);
   const list = moonList(kind), box = el("div", { class: "moonbox" }), loc = lang === "es" ? "es-PA" : "en-GB", fmt = (d, o) => new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o }).format(new Date(d + "T12:00Z"));
-  const soon = iso(new Date(Date.now() + 864e5 * (+tx("booking", "notice_days") || 1))), name = q => q === 0 ? "new" : q === .5 ? "full" : "half"; let at = 0;
+  const soon = iso(new Date(Date.now() + 864e5 * (+tx("booking", "notice_days") || 1))), name = q => q === 0 ? "new" : q === .5 ? "full" : "half", top = tx(b, "moon_best"), part = q => q === .25 ? "first" : q === .75 ? "last" : name(q); let at = 0;
   const draw = () => {
     const b = (d, i, label) => el("button", { type: "button", "aria-label": tx("words", label), disabled: at + d < 0 || at + d > Math.max(0, list.length - 2), onclick: () => { at += d; draw(); } }, icon(i));
     box.replaceChildren(el("h3", {}, head), ...lines(note),
       el("div", { class: "mrow" }, b(-1, I.back, "back"), el("div", { class: "mdays" }, list.slice(at, at + 2).map(m => {
         const pick = m.day >= soon ? m.day : m.to >= soon ? soon : "";
-        return el("div", { class: "mday" }, moonIcon(name(m.q), m.q), el("small", {}, tx("moon", "name " + name(m.q))), el("b", {}, fmt(m.day, { weekday: "short", day: "numeric", month: "short" })), el("small", {}, fmt(m.from, { day: "numeric", month: "short" }) + " – " + fmt(m.to, { day: "numeric", month: "short" }), m.day.slice(0, 4) !== String(new Date().getFullYear()) && " " + m.day.slice(0, 4)),
+        const best = top && top === part(m.q);   // "moon_best" in texts.txt: this phase gets the "Best" sticker
+        return el("div", { class: best ? "mday best" : "mday" }, best && el("span", { class: "mbest" }, tx("moon", "best")), moonIcon(name(m.q), m.q), el("small", {}, tx("moon", "name " + (top ? part(m.q) : name(m.q)))), el("b", {}, fmt(m.day, { weekday: "short", day: "numeric", month: "short" })), el("small", {}, fmt(m.from, { day: "numeric", month: "short" }) + " – " + fmt(m.to, { day: "numeric", month: "short" }), m.day.slice(0, 4) !== String(new Date().getFullYear()) && " " + m.day.slice(0, 4)),
           el("button", { type: "button", class: "mbook", disabled: !pick, onclick: () => { keep.date = pick; setCurrent(tour); $("gallery").close(); openBooking(); } }, tx("moon", "book")));
       })), b(1, I.next, "next")));
   };
